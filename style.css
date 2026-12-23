@@ -572,8 +572,8 @@ main, header, footer {
   .hero-summary { margin-inline: auto; }
   .hero-actions { justify-content: center; }
   .portrait-frame { max-width: 300px; }
-  .badge-top { left: -10px; }
-  .badge-bottom { right: -10px; }
+  .badge-top { left: 8px; }
+  .badge-bottom { right: 8px; }
 }
 
 /* ---------- Tech Ticker ---------- */

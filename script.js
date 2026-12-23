@@ -109,9 +109,14 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.1 }
+  { threshold: 0.01, rootMargin: "0px 0px -20px 0px" }
 );
 revealTargets.forEach((section) => revealObserver.observe(section));
+
+// Safety fallback: ensure all sections are visible if observer doesn't fire
+setTimeout(() => {
+  revealTargets.forEach((section) => section.classList.add("in-view"));
+}, 1200);
 
 const navLinks = document.querySelectorAll("#menu a");
 const sections = document.querySelectorAll("section[id]");
