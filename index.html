@@ -8,21 +8,22 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
-<body>
-  <!-- INTRO PRELOADER (Dot -> ! -> TAHSEIN -> PORTFOLIO) -->
+<body class="is-preloading">
+  <!-- INTRO PRELOADER STAGE (Dot -> ! -> Tilt -> TAHSEIN -> PORTFOLIO) -->
   <div id="introOverlay" class="intro-overlay" aria-hidden="true">
-    <div class="intro-stage">
+    <div class="intro-glow"></div>
+    <div class="intro-stage" id="introStage">
       <div class="intro-dot" id="introDot"></div>
       <div class="intro-excl" id="introExcl"></div>
       <div class="intro-word" id="introWord"></div>
     </div>
   </div>
 
-  <!-- NAVBAR -->
+  <!-- FIXED NAVBAR WITH SCROLL PROGRESS LINE -->
   <header class="site-header" id="siteHeader">
     <nav class="nav-inner" aria-label="Primary Navigation">
       <a href="#home" class="brand">TAHSEIN RIFATH</a>
@@ -40,35 +41,39 @@
         <span></span><span></span><span></span>
       </button>
     </nav>
+    <div class="nav-progress-track" aria-hidden="true">
+      <div class="nav-progress-fill" id="scrollProgress"></div>
+    </div>
   </header>
 
   <main>
-    <!-- HERO WITH PARTICLE PORTRAIT CANVAS -->
+    <!-- HERO WITH CENTERED PARTICLE PORTRAIT -->
     <section id="home" class="hero">
+      <div class="hero-spotlight" aria-hidden="true"></div>
       <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
 
       <div class="container hero-bottom">
         <div class="hero-title-block">
-          <h1 class="hero-mega">PORTFOLIO</h1>
-          <p class="hero-sub">Data Analyst &amp; Python Developer</p>
+          <h1 class="hero-mega" id="heroMega">PORTFOLIO</h1>
+          <p class="hero-sub" id="heroSub">Data Analyst &amp; Python Developer</p>
         </div>
-        <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+        <a href="#about" class="scroll-cue" id="scrollCue" aria-label="Scroll to About">
           <span class="scroll-mouse"><i></i></span>
         </a>
       </div>
     </section>
 
-    <!-- ABOUT / INTRO -->
-    <section id="about" class="section reveal">
+    <!-- ABOUT / INTRO WITH SCROLL-SCRUBBED TEXT REVEAL & 4-ROW MARQUEE STACK -->
+    <section id="about" class="section about-section">
       <div class="container">
         <div class="intro-grid">
-          <div class="intro-left">
+          <div class="intro-left reveal-up">
             <span class="micro-label">ABOUT ME</span>
-            <h2 class="display-xl">Intro</h2>
+            <h2 class="display-xl metallic-text">Intro</h2>
           </div>
 
-          <div class="island-card intro-island">
-            <p>
+          <div class="island-card intro-island reveal-up" data-delay="100">
+            <p id="introScrubText" class="intro-scrub-text">
               I build full-stack Python &amp; Flask applications, relational database systems,
               and data analytics pipelines that turn messy inputs into clear decisions.
               A 2026 B.Sc. Computer Science with Data Science graduate (CGPA 7.1/10) and
@@ -77,32 +82,130 @@
             </p>
           </div>
         </div>
+      </div>
 
-        <div class="stack-block">
+      <!-- THE STACK: 4-ROW INFINITE MARQUEE -->
+      <div class="stack-section reveal-up">
+        <div class="container">
           <span class="micro-label">THE STACK</span>
-          <div class="stack-tags">
-            <span>Python</span><span>Flask</span><span>Pandas</span><span>NumPy</span>
-            <span>Scikit-learn</span><span>Plotly</span><span>MySQL</span><span>SQL</span>
-            <span>Power BI</span><span>MS Excel</span><span>Tableau</span><span>R Programming</span>
-            <span>dplyr</span><span>ggplot2</span><span>tidyr</span><span>HTML5</span>
-            <span>CSS3</span><span>JavaScript</span><span>Jinja2</span><span>SQLite</span>
-            <span>PostgreSQL</span><span>Pytest</span><span>Agentic AI</span><span>GitHub</span>
-            <span>VS Code</span><span>Prompt Engineering</span>
+        </div>
+        <div class="marquee-wrap" aria-label="Technology Stack">
+          <div class="marquee-row" data-dir="left">
+            <div class="marquee-track">
+              <span class="stack-chip"><i></i>Python</span>
+              <span class="stack-chip"><i></i>Flask</span>
+              <span class="stack-chip"><i></i>Pandas</span>
+              <span class="stack-chip"><i></i>NumPy</span>
+              <span class="stack-chip"><i></i>Scikit-learn</span>
+              <span class="stack-chip"><i></i>Plotly</span>
+              <span class="stack-chip"><i></i>MySQL</span>
+              <span class="stack-chip"><i></i>SQL</span>
+              <span class="stack-chip"><i></i>Power BI</span>
+              <span class="stack-chip"><i></i>MS Excel</span>
+              <!-- duplicate for seamless loop -->
+              <span class="stack-chip"><i></i>Python</span>
+              <span class="stack-chip"><i></i>Flask</span>
+              <span class="stack-chip"><i></i>Pandas</span>
+              <span class="stack-chip"><i></i>NumPy</span>
+              <span class="stack-chip"><i></i>Scikit-learn</span>
+              <span class="stack-chip"><i></i>Plotly</span>
+              <span class="stack-chip"><i></i>MySQL</span>
+              <span class="stack-chip"><i></i>SQL</span>
+              <span class="stack-chip"><i></i>Power BI</span>
+              <span class="stack-chip"><i></i>MS Excel</span>
+            </div>
+          </div>
+
+          <div class="marquee-row" data-dir="right">
+            <div class="marquee-track">
+              <span class="stack-chip"><i></i>Tableau</span>
+              <span class="stack-chip"><i></i>R Programming</span>
+              <span class="stack-chip"><i></i>dplyr</span>
+              <span class="stack-chip"><i></i>ggplot2</span>
+              <span class="stack-chip"><i></i>tidyr</span>
+              <span class="stack-chip"><i></i>PostgreSQL</span>
+              <span class="stack-chip"><i></i>SQLite</span>
+              <span class="stack-chip"><i></i>Pytest</span>
+              <span class="stack-chip"><i></i>REST APIs</span>
+              <span class="stack-chip"><i></i>Data Modeling</span>
+              <!-- duplicate -->
+              <span class="stack-chip"><i></i>Tableau</span>
+              <span class="stack-chip"><i></i>R Programming</span>
+              <span class="stack-chip"><i></i>dplyr</span>
+              <span class="stack-chip"><i></i>ggplot2</span>
+              <span class="stack-chip"><i></i>tidyr</span>
+              <span class="stack-chip"><i></i>PostgreSQL</span>
+              <span class="stack-chip"><i></i>SQLite</span>
+              <span class="stack-chip"><i></i>Pytest</span>
+              <span class="stack-chip"><i></i>REST APIs</span>
+              <span class="stack-chip"><i></i>Data Modeling</span>
+            </div>
+          </div>
+
+          <div class="marquee-row" data-dir="left">
+            <div class="marquee-track">
+              <span class="stack-chip"><i></i>HTML5</span>
+              <span class="stack-chip"><i></i>CSS3</span>
+              <span class="stack-chip"><i></i>JavaScript</span>
+              <span class="stack-chip"><i></i>Jinja2</span>
+              <span class="stack-chip"><i></i>Agentic AI</span>
+              <span class="stack-chip"><i></i>Prompt Engineering</span>
+              <span class="stack-chip"><i></i>Isolation Forest</span>
+              <span class="stack-chip"><i></i>MAD Z-Score</span>
+              <span class="stack-chip"><i></i>GitHub</span>
+              <span class="stack-chip"><i></i>VS Code</span>
+              <!-- duplicate -->
+              <span class="stack-chip"><i></i>HTML5</span>
+              <span class="stack-chip"><i></i>CSS3</span>
+              <span class="stack-chip"><i></i>JavaScript</span>
+              <span class="stack-chip"><i></i>Jinja2</span>
+              <span class="stack-chip"><i></i>Agentic AI</span>
+              <span class="stack-chip"><i></i>Prompt Engineering</span>
+              <span class="stack-chip"><i></i>Isolation Forest</span>
+              <span class="stack-chip"><i></i>MAD Z-Score</span>
+              <span class="stack-chip"><i></i>GitHub</span>
+              <span class="stack-chip"><i></i>VS Code</span>
+            </div>
+          </div>
+
+          <div class="marquee-row" data-dir="right">
+            <div class="marquee-track">
+              <span class="stack-chip"><i></i>Statistical Analysis</span>
+              <span class="stack-chip"><i></i>ETL Pipelines</span>
+              <span class="stack-chip"><i></i>KPI Dashboards</span>
+              <span class="stack-chip"><i></i>Session Auth</span>
+              <span class="stack-chip"><i></i>Anomaly Detection</span>
+              <span class="stack-chip"><i></i>IoT Analytics</span>
+              <span class="stack-chip"><i></i>MERN Basics</span>
+              <span class="stack-chip"><i></i>Java</span>
+              <span class="stack-chip"><i></i>Pivot Tables</span>
+              <span class="stack-chip"><i></i>Git Workflows</span>
+              <!-- duplicate -->
+              <span class="stack-chip"><i></i>Statistical Analysis</span>
+              <span class="stack-chip"><i></i>ETL Pipelines</span>
+              <span class="stack-chip"><i></i>KPI Dashboards</span>
+              <span class="stack-chip"><i></i>Session Auth</span>
+              <span class="stack-chip"><i></i>Anomaly Detection</span>
+              <span class="stack-chip"><i></i>IoT Analytics</span>
+              <span class="stack-chip"><i></i>MERN Basics</span>
+              <span class="stack-chip"><i></i>Java</span>
+              <span class="stack-chip"><i></i>Pivot Tables</span>
+              <span class="stack-chip"><i></i>Git Workflows</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- WHAT I CAN DO (ACCORDION LIST) -->
-    <section id="services" class="section reveal">
+    <!-- WHAT I CAN DO (EDITORIAL INVERTING ACCORDION LIST) -->
+    <section id="services" class="section">
       <div class="container">
-        <div class="services-head">
-          <span class="micro-label">CAPABILITIES</span>
-          <h2 class="display-lg right-title">WHAT I<br />CAN DO</h2>
+        <div class="services-head reveal-up">
+          <h2 class="display-lg right-title metallic-text">WHAT I<br />CAN DO</h2>
         </div>
 
         <div class="accordion-list" id="servicesList">
-          <div class="acc-item">
+          <div class="acc-item reveal-up" data-delay="0">
             <button type="button" class="acc-trigger" aria-expanded="false">
               <span class="acc-num">01</span>
               <span class="acc-title">FULL-STACK PYTHON &amp; FLASK APPLICATIONS</span>
@@ -113,7 +216,7 @@
             </div>
           </div>
 
-          <div class="acc-item">
+          <div class="acc-item reveal-up" data-delay="60">
             <button type="button" class="acc-trigger" aria-expanded="false">
               <span class="acc-num">02</span>
               <span class="acc-title">DATA ANALYTICS &amp; BUSINESS INTELLIGENCE</span>
@@ -124,7 +227,7 @@
             </div>
           </div>
 
-          <div class="acc-item">
+          <div class="acc-item reveal-up" data-delay="120">
             <button type="button" class="acc-trigger" aria-expanded="false">
               <span class="acc-num">03</span>
               <span class="acc-title">ANOMALY DETECTION &amp; APPLIED ML</span>
@@ -135,7 +238,7 @@
             </div>
           </div>
 
-          <div class="acc-item">
+          <div class="acc-item reveal-up" data-delay="180">
             <button type="button" class="acc-trigger" aria-expanded="false">
               <span class="acc-num">04</span>
               <span class="acc-title">RELATIONAL DATABASE ARCHITECTURE</span>
@@ -146,7 +249,7 @@
             </div>
           </div>
 
-          <div class="acc-item">
+          <div class="acc-item reveal-up" data-delay="240">
             <button type="button" class="acc-trigger" aria-expanded="false">
               <span class="acc-num">05</span>
               <span class="acc-title">AI-ACCELERATED WORKFLOWS &amp; PROMPTING</span>
@@ -161,36 +264,41 @@
     </section>
 
     <!-- FEATURED ENGINEERING (PROJECTS) -->
-    <section id="projects" class="section reveal">
+    <section id="projects" class="section">
       <div class="container">
-        <div class="section-head-left">
-          <span class="micro-label red-dot-label"><i></i> SELECTED WORK</span>
-          <h2 class="display-lg">FEATURED<br />ENGINEERING</h2>
+        <div class="section-head-left reveal-up">
+          <span class="micro-label red-dot-label"><i></i> PRODUCTION SYSTEMS</span>
+          <h2 class="display-lg metallic-text">FEATURED<br />ENGINEERING</h2>
         </div>
 
         <div class="featured-stack">
           <!-- 01 -->
-          <article class="feat-row">
-            <div class="feat-media island-card">
-              <div class="mock-screen">
-                <div class="ms-bar"><span></span><span></span><span></span><em>ai-business-detective</em></div>
-                <div class="ms-content">
-                  <div class="ms-kpi-row">
-                    <div><small>HEALTH SCORE</small><strong>84/100</strong></div>
-                    <div><small>ANOMALIES</small><strong>3 Flagged</strong></div>
-                    <div><small>PYTEST</small><strong>48 Passed</strong></div>
-                  </div>
-                  <div class="ms-chart-bars">
-                    <i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i>
-                    <i style="height:90%" class="hot"></i><i style="height:65%"></i><i style="height:82%"></i>
+          <article class="feat-row reveal-up">
+            <div class="feat-media island-card js-open-modal" data-tpl="tpl-detective" role="button" tabindex="0" aria-label="View AI Business Detective details">
+              <div class="mock-laptop">
+                <div class="mock-screen">
+                  <div class="ms-bar"><span></span><span></span><span></span><em>ai-business-detective.py</em></div>
+                  <div class="ms-content">
+                    <div class="ms-kpi-row">
+                      <div><small>HEALTH SCORE</small><strong>84/100</strong></div>
+                      <div><small>ANOMALIES</small><strong class="hot-txt">3 Flagged</strong></div>
+                      <div><small>PYTEST</small><strong>48 Passed</strong></div>
+                    </div>
+                    <div class="ms-chart-bars">
+                      <i style="height:42%"></i><i style="height:68%"></i><i style="height:52%"></i>
+                      <i style="height:92%" class="hot"></i><i style="height:64%"></i><i style="height:84%"></i>
+                      <i style="height:48%"></i><i style="height:76%"></i>
+                    </div>
                   </div>
                 </div>
               </div>
+              <span class="view-details-pill">VIEW DETAILS &nearr;</span>
             </div>
             <div class="feat-info">
-              <span class="feat-meta">01 &nbsp;/&nbsp; AI &amp; DATA ANALYTICS</span>
-              <h3>AI BUSINESS DETECTIVE</h3>
-              <p>
+              <span class="feat-meta">/ 01 &mdash; AI &amp; DATA ANALYTICS</span>
+              <h3>AI BUSINESS <em class="serif-italic">Detective</em></h3>
+              <p class="feat-lead">Automated multi-format sales diagnostics &amp; anomaly intelligence.</p>
+              <p class="feat-desc">
                 Ingests messy sales files across 6+ formats (CSV, Excel, ODS, JSON, PDF, Power BI),
                 cleans data without zeroing missing profit, ranks month-over-month drivers, and detects
                 anomalies via Robust Z-Score &amp; Isolation Forest.
@@ -203,23 +311,31 @@
           </article>
 
           <!-- 02 (flipped) -->
-          <article class="feat-row flip">
-            <div class="feat-media island-card">
-              <div class="mock-screen">
-                <div class="ms-bar"><span></span><span></span><span></span><em>digital-lost-and-found</em></div>
-                <div class="ms-content">
-                  <div class="ms-match">
-                    <div class="ms-match-top"><span>SMART MATCH #09</span><em class="badge-hi">88% HIGH</em></div>
-                    <p>Item Name (40%) &bull; Category (20%) &bull; Location (20%)</p>
-                    <div class="ms-langs">13 Languages &bull; RTL Arabic Supported</div>
+          <article class="feat-row flip reveal-up">
+            <div class="feat-media island-card js-open-modal" data-tpl="tpl-lostfound" role="button" tabindex="0" aria-label="View Digital Lost and Found details">
+              <div class="mock-laptop">
+                <div class="mock-screen">
+                  <div class="ms-bar"><span></span><span></span><span></span><em>lost-and-found-matcher</em></div>
+                  <div class="ms-content">
+                    <div class="ms-match">
+                      <div class="ms-match-top"><span>SMART MATCH #09</span><em class="badge-hi">88% HIGH</em></div>
+                      <p>Item Name (40%) &bull; Category (20%) &bull; Location (20%)</p>
+                      <div class="ms-bars-mini">
+                        <div><span></span></div>
+                        <div><span></span></div>
+                      </div>
+                      <div class="ms-langs">13 Languages &bull; RTL Arabic Supported</div>
+                    </div>
                   </div>
                 </div>
               </div>
+              <span class="view-details-pill">VIEW DETAILS &nearr;</span>
             </div>
             <div class="feat-info">
-              <span class="feat-meta">02 &nbsp;/&nbsp; FULL-STACK WEB</span>
-              <h3>DIGITAL LOST &amp; FOUND SYSTEM</h3>
-              <p>
+              <span class="feat-meta">/ 02 &mdash; FULL-STACK WEB</span>
+              <h3>DIGITAL LOST &amp; <em class="serif-italic">Found</em></h3>
+              <p class="feat-lead">5-factor weighted similarity matching across 13 languages.</p>
+              <p class="feat-desc">
                 Centralized platform to report lost and found items with a 5-factor weighted similarity
                 matching engine (High &ge;75%, Medium 50&ndash;74%, Possible 40&ndash;49%) and a
                 13-language interface built with Flask, MySQL, and Jinja2.
@@ -232,23 +348,31 @@
           </article>
 
           <!-- 03 -->
-          <article class="feat-row">
-            <div class="feat-media island-card">
-              <div class="mock-screen">
-                <div class="ms-bar"><span></span><span></span><span></span><em>nehru-canteen-system</em></div>
-                <div class="ms-content">
-                  <div class="ms-match">
-                    <div class="ms-match-top"><span>TOKEN #TKN-042</span><em class="badge-hi">READY</em></div>
-                    <p>Online Ordering &bull; Digital Tokens &bull; Live Queue</p>
-                    <div class="ms-langs">&#127942; 1st Place &bull; Celestra &rsquo;26 Software Expo</div>
+          <article class="feat-row reveal-up">
+            <div class="feat-media island-card js-open-modal" data-tpl="tpl-canteen" role="button" tabindex="0" aria-label="View Nehru Canteen System details">
+              <div class="mock-laptop">
+                <div class="mock-screen">
+                  <div class="ms-bar"><span></span><span></span><span></span><em>nehru-canteen-system</em></div>
+                  <div class="ms-content">
+                    <div class="ms-match">
+                      <div class="ms-match-top"><span>TOKEN #TKN-042</span><em class="badge-hi">READY</em></div>
+                      <p>Online Ordering &bull; Digital Tokens &bull; Live Queue</p>
+                      <div class="ms-kpi-row" style="margin-top:12px;margin-bottom:0">
+                        <div><small>QUEUE</small><strong>04 Active</strong></div>
+                        <div><small>AWARD</small><strong class="hot-txt">1st Place</strong></div>
+                        <div><small>EXPO</small><strong>Celestra &rsquo;26</strong></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
+              <span class="view-details-pill">VIEW DETAILS &nearr;</span>
             </div>
             <div class="feat-info">
-              <span class="feat-meta">03 &nbsp;/&nbsp; 1ST PLACE CELESTRA &rsquo;26</span>
-              <h3>NEHRU CANTEEN MANAGEMENT SYSTEM</h3>
-              <p>
+              <span class="feat-meta">/ 03 &mdash; 1ST PLACE CELESTRA &rsquo;26</span>
+              <h3>NEHRU CANTEEN <em class="serif-italic">System</em></h3>
+              <p class="feat-lead">Real-time digital token &amp; campus ordering architecture.</p>
+              <p class="feat-desc">
                 Final-year capstone replacing physical counter queues with online ordering, payments,
                 automated digital tokens, live order tracking, and staff sales reports using Python,
                 Flask, and MySQL.
@@ -261,23 +385,27 @@
           </article>
 
           <!-- 04 (flipped) -->
-          <article class="feat-row flip">
-            <div class="feat-media island-card">
-              <div class="mock-screen">
-                <div class="ms-bar"><span></span><span></span><span></span><em>npro-r-internship</em></div>
-                <div class="ms-content">
-                  <div class="ms-match">
-                    <div class="ms-match-top"><span>NPRO TECHNOLOGIES</span><em class="badge-hi">BANGALORE</em></div>
-                    <p>dplyr &bull; tidyr &bull; ggplot2 &bull; Statistical Analysis</p>
-                    <div class="ms-langs">24 Nov &ndash; 08 Dec 2024 &bull; Remote</div>
+          <article class="feat-row flip reveal-up">
+            <div class="feat-media island-card js-open-modal" data-tpl="tpl-credentials" role="button" tabindex="0" aria-label="View R Programming and ML Research details">
+              <div class="mock-laptop">
+                <div class="mock-screen">
+                  <div class="ms-bar"><span></span><span></span><span></span><em>npro-r-analytics.R</em></div>
+                  <div class="ms-content">
+                    <div class="ms-match">
+                      <div class="ms-match-top"><span>NPRO TECHNOLOGIES</span><em class="badge-hi">BANGALORE</em></div>
+                      <p>dplyr &bull; tidyr &bull; ggplot2 &bull; Statistical Modeling</p>
+                      <div class="ms-langs">2 ML Research Papers &bull; 5+ Certifications</div>
+                    </div>
                   </div>
                 </div>
               </div>
+              <span class="view-details-pill">VIEW DETAILS &nearr;</span>
             </div>
             <div class="feat-info">
-              <span class="feat-meta">04 &nbsp;/&nbsp; INTERNSHIP &amp; RESEARCH</span>
-              <h3>R PROGRAMMING &amp; ML RESEARCH</h3>
-              <p>
+              <span class="feat-meta">/ 04 &mdash; INTERNSHIP &amp; RESEARCH</span>
+              <h3>R PROGRAMMING &amp; <em class="serif-italic">ML Research</em></h3>
+              <p class="feat-lead">Statistical data science &amp; co-authored machine learning papers.</p>
+              <p class="feat-desc">
                 Completed R Programming Data Science internship at Npro Technologies (data cleaning,
                 statistical analysis, ggplot2 visualizations) and co-authored 2 Machine Learning
                 research papers during B.Sc. CS &amp; Data Science.
@@ -291,42 +419,53 @@
       </div>
     </section>
 
-    <!-- BREAK IT IF YOU CAN (INTERACTIVE GAME) -->
-    <section id="play" class="section reveal">
+    <!-- BREAK IT IF YOU CAN (INTERACTIVE ARCADE SHOWCASE) -->
+    <section id="play" class="section">
       <div class="container">
-        <div class="play-head">
-          <span class="micro-label red-dot-label"><i></i> INTERACTIVE BREAKDOWN CHALLENGE</span>
-          <h2 class="display-lg">BREAK IT IF YOU CAN</h2>
-          <p class="play-sub">Smash the blocks below. Move your mouse or drag to control the paddle and break through the stack.</p>
+        <div class="play-head reveal-up">
+          <span class="micro-label red-pill-label"><i></i> INTERACTIVE ARCADE SHOWCASE</span>
+          <h2 class="display-lg metallic-text">BREAK IT IF YOU CAN</h2>
+          <p class="play-sub">Break the barrier. Autonomous, resilient systems. Move your mouse or use arrow keys to control the paddle.</p>
         </div>
 
-        <div class="game-island island-card">
+        <div class="game-island island-card reveal-up">
           <div class="game-topbar">
-            <span>DESTRUCTIBLE GRID &bull; CLICK PADDLE TO PLAY</span>
-            <span class="game-hits">HITS <strong id="gameHits">0</strong></span>
-          </div>
-          <canvas id="breakoutCanvas" width="900" height="360"></canvas>
-          <div class="game-bottombar">
-            <div class="game-status">
-              <span id="gameState">READY</span>
-              <span id="gamePct">0%</span>
+            <span class="game-matrix-label">DESTRUCTIBLE 5X7 ASCII BITMAP FONT MATRIX</span>
+            <div class="game-balls-wrap">
+              <span>BALLS</span>
+              <span class="ball-dots" id="ballDots" aria-label="3 balls remaining">
+                <i class="active"></i><i class="active"></i><i class="active"></i>
+              </span>
             </div>
-            <button type="button" id="gameRestart" class="btn-restart">RESTART / PLAY</button>
           </div>
+
+          <canvas id="breakoutCanvas" width="900" height="380"></canvas>
+
+          <div class="game-bottombar">
+            <span id="gameState" class="game-mode-label">AUTO-PLAY DEMO</span>
+            <button type="button" id="gameStartBtn" class="game-cta-pill">CLICK OR MOVE TO PLAY</button>
+          </div>
+        </div>
+
+        <div class="custom-raster-bar reveal-up">
+          <input type="text" id="customLine1" value="DATA THAT" maxlength="12" aria-label="First line of pixel blocks" />
+          <input type="text" id="customLine2" value="SHIPS" maxlength="12" aria-label="Second line of pixel blocks" />
+          <button type="button" id="rasterizeBtn" class="btn-rasterize">RASTERIZE CUSTOM TEXT</button>
+          <button type="button" id="gameRestart" class="btn-icon-reset" aria-label="Reset game" title="Reset">&#8635;</button>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section reveal">
+    <section id="contact" class="section">
       <div class="container">
         <div class="contact-grid">
-          <div class="contact-left">
+          <div class="contact-left reveal-up">
             <span class="micro-label red-dot-label"><i></i> AVAILABLE FOR ROLES &amp; COLLABORATION</span>
             <h2 class="contact-mega">
               LET&rsquo;S BUILD<br />
-              <span>INTELLIGENT</span><br />
-              <span>SYSTEMS.</span>
+              <span class="contact-accent-gradient">INTELLIGENT</span><br />
+              SYSTEMS.
             </h2>
             <p class="contact-bio">
               Immediate joiner for Python Developer, Software Developer, and Data Analyst roles.
@@ -334,33 +473,35 @@
             </p>
             <div class="contact-btns">
               <a href="mailto:m.tahseinrifath@gmail.com" class="btn-red">Send an email &nearr;</a>
-              <button type="button" class="btn-dark-pill copy-trigger" data-copy="m.tahseinrifath@gmail.com">Copy email</button>
+              <button type="button" class="btn-dark-pill copy-trigger" data-copy="m.tahseinrifath@gmail.com">&#128203; Copy email</button>
               <a href="TAHSEIN_REFATH_BSC_CS_DS_FRESHER_(CV).docx.pdf" download="TAHSEIN_REFATH_M_CV.pdf" class="btn-dark-pill">Download CV &darr;</a>
             </div>
           </div>
 
-          <div class="island-card contact-island">
-            <div class="ci-row">
-              <span>EMAIL</span>
-              <strong>m.tahseinrifath@gmail.com</strong>
-            </div>
-            <div class="ci-row">
-              <span>PHONE / WHATSAPP</span>
-              <strong>+91 9789530496</strong>
-            </div>
+          <div class="island-card contact-island reveal-up" data-delay="100">
+            <a href="mailto:m.tahseinrifath@gmail.com" class="ci-row ci-row-link">
+              <div>
+                <span>EMAIL</span>
+                <strong>m.tahseinrifath@gmail.com</strong>
+              </div>
+              <em class="ci-ext">&nearr;</em>
+            </a>
             <div class="ci-row">
               <span>BASED IN</span>
-              <strong>Thanjavur, India (Open to Bengaluru / Remote)</strong>
+              <strong>Thanjavur, India / Remote</strong>
             </div>
             <div class="ci-row">
               <span>FOCUS</span>
               <strong>Python &bull; Flask &bull; Data Analytics &bull; Power BI</strong>
             </div>
-            <div class="ci-socials">
-              <a href="https://linkedin.com/in/tahsein-refath-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
-              <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
-              <a href="https://wa.me/919789530496" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
-              <a href="mailto:m.tahseinrifath@gmail.com" aria-label="Email">&#9993;</a>
+            <div class="ci-elsewhere">
+              <span>ELSEWHERE</span>
+              <div class="ci-socials">
+                <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
+                <a href="https://linkedin.com/in/tahsein-refath-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                <a href="https://wa.me/919789530496" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
+                <a href="mailto:m.tahseinrifath@gmail.com" aria-label="Email">&#9993;</a>
+              </div>
             </div>
           </div>
         </div>
@@ -371,7 +512,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; 2026 Tahsein Rifath M. All rights reserved.</p>
-      <a href="#home">Back to Top &uarr;</a>
+      <a href="#home">Back to top &uarr;</a>
     </div>
   </footer>
 
@@ -450,6 +591,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
