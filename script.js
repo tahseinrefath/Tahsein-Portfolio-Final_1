@@ -219,7 +219,74 @@ if (pCanvas && pCtx) {
   }, { passive: true });
 }
 
-// ---------- 3. Scroll Progress, Intro Word Scrubbing & Reveal Animations ----------
+// ---------- 3. Lenis Smooth Scroll, Intro Word Scrubbing & Per-Word Reveal ----------
+if (typeof Lenis !== "undefined" && !reduceMotion) {
+  const lenis = new Lenis({
+    duration: 1.25,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true
+  });
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const target = document.querySelector(anchor.getAttribute("href") || "");
+      if (target) {
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -70 });
+      }
+    });
+  });
+}
+
+// Wrap words in .js-word-reveal elements while preserving child tags like <em class="serif-italic">
+document.querySelectorAll(".js-word-reveal").forEach((el) => {
+  let wordIdx = 0;
+  const wrapNode = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const parts = node.textContent.split(/(\s+)/);
+      const frag = document.createDocumentFragment();
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+        } else {
+          const mask = document.createElement("span");
+          mask.className = "w-mask";
+          const inner = document.createElement("span");
+          inner.className = "w-inner";
+          inner.style.transitionDelay = `${Math.min(wordIdx * 24, 420)}ms`;
+          inner.textContent = part;
+          wordIdx++;
+          mask.appendChild(inner);
+          frag.appendChild(mask);
+        }
+      });
+      node.replaceWith(frag);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      Array.from(node.childNodes).forEach(wrapNode);
+    }
+  };
+  Array.from(el.childNodes).forEach(wrapNode);
+});
+
+const wordRevealObs = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add("in-view");
+        wordRevealObs.unobserve(en.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+document.querySelectorAll(".js-word-reveal").forEach((el) => wordRevealObs.observe(el));
+
 const scrollProgress = document.getElementById("scrollProgress");
 const introScrubEl = document.getElementById("introScrubText");
 let scrubWords = [];
