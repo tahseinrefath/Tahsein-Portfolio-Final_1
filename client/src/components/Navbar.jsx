@@ -2,13 +2,12 @@ import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 const LINKS = [
-  { href: "#home", label: "HOME" },
-  { href: "#about", label: "ABOUT" },
-  { href: "#skills", label: "SKILLS" },
-  { href: "#services", label: "SERVICES" },
-  { href: "#projects", label: "PROJECTS" },
-  { href: "#play", label: "ARCADE" },
-  { href: "#contact", label: "CONTACT" }
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#services", label: "Services" },
+  { href: "#projects", label: "Projects" },
+  { href: "#contact", label: "Contact" }
 ];
 
 export default function Navbar({ onNavigate }) {
@@ -47,7 +46,7 @@ export default function Navbar({ onNavigate }) {
       <nav className="nav-pill" aria-label="Primary Navigation">
         <a href="#home" className="brand" onClick={(e) => handleClick(e, "#home")}>
           <span className="brand-badge">TR</span>
-          <span>TAHSEIN</span>
+          <span>TAHSEIN RIFATH M</span>
         </a>
 
         <ul className={`nav-links ${menuOpen ? "show" : ""}`}>

@@ -1,69 +1,130 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
-const PILLARS = [
-  {
-    title: "Python & Full-Stack Web",
-    tag: "BACKEND & UI",
-    items: ["Python", "Flask", "React", "Node.js", "Express.js", "HTML5", "CSS3", "JavaScript", "Jinja2", "REST APIs"]
-  },
-  {
-    title: "Data Science & BI",
-    tag: "ANALYTICS",
-    items: ["Pandas", "NumPy", "Scikit-learn", "Plotly", "Power BI", "Tableau", "MS Excel", "R Programming", "dplyr", "ggplot2"]
-  },
-  {
-    title: "Databases & QA",
-    tag: "PERSISTENCE",
-    items: ["MongoDB", "MySQL", "PostgreSQL", "SQLite", "SQL", "Data Modeling", "Pytest", "ETL Pipelines"]
-  },
-  {
-    title: "AI & Engineering Tooling",
-    tag: "MODERN WORKFLOW",
-    items: ["Agentic AI", "Prompt Engineering", "Isolation Forest", "MAD Z-Score", "GitHub", "VS Code", "Git Workflows", "Java"]
-  }
+const SKILLS = [
+  { name: "Python", cat: "Backend", level: 95, tag: "Core Language" },
+  { name: "Flask", cat: "Backend", level: 92, tag: "Web & APIs" },
+  { name: "React", cat: "Backend", level: 86, tag: "Frontend UI" },
+  { name: "Node.js", cat: "Backend", level: 85, tag: "Runtime & API" },
+  { name: "Pandas", cat: "Data & BI", level: 94, tag: "Data Wrangling" },
+  { name: "Power BI", cat: "Data & BI", level: 90, tag: "BI Dashboards" },
+  { name: "Scikit-learn", cat: "Data & BI", level: 88, tag: "Applied ML" },
+  { name: "R Programming", cat: "Data & BI", level: 86, tag: "Statistics" },
+  { name: "Plotly & Tableau", cat: "Data & BI", level: 88, tag: "Visualization" },
+  { name: "MS Excel", cat: "Data & BI", level: 92, tag: "Modeling" },
+  { name: "MySQL", cat: "Databases & AI", level: 91, tag: "Relational DB" },
+  { name: "MongoDB", cat: "Databases & AI", level: 85, tag: "NoSQL DB" },
+  { name: "PostgreSQL", cat: "Databases & AI", level: 84, tag: "SQL & Schemas" },
+  { name: "Pytest", cat: "Databases & AI", level: 89, tag: "Automated QA" },
+  { name: "Agentic AI", cat: "Databases & AI", level: 90, tag: "LLM Workflows" },
+  { name: "Git & GitHub", cat: "Databases & AI", level: 90, tag: "Version Control" }
 ];
 
-export default function TechStack() {
-  return (
-    <section id="skills" className="section">
-      <div className="container">
-        <motion.div
-          className="sec-head"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <span className="kicker"><i /> TECHNICAL SKILLS</span>
-          <h2 className="sec-title">
-            The <span className="grad-text">Stack</span> &amp; Tooling
-          </h2>
-        </motion.div>
+const CATEGORIES = ["All", "Backend", "Data & BI", "Databases & AI"];
 
-        <div className="skills-grid">
-          {PILLARS.map((pillar, idx) => {
-            const fromLeft = idx % 2 === 0;
-            return (
-              <motion.div
-                key={pillar.title}
-                className="glass-card skill-pillar"
-                initial={{ opacity: 0, y: 55, x: fromLeft ? -28 : 28 }}
-                whileInView={{ opacity: 1, y: 0, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.8, delay: idx * 0.09, ease: [0.16, 1, 0.3, 1] }}
+export default function TechStack() {
+  const [activeCat, setActiveCat] = useState("All");
+
+  const filtered = activeCat === "All" ? SKILLS : SKILLS.filter((s) => s.cat === activeCat);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
+  return (
+    <section id="skills" className="section skills-showcase-sec">
+      <div className="container">
+        <div className="skills-header-row">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <span className="kicker"><i /> TECHNICAL ARSENAL</span>
+            <h2 className="sec-title">
+              Bold <span className="grad-text">Skills</span> &amp; Mastery
+            </h2>
+          </motion.div>
+
+          <motion.div
+            className="skill-filter-bar"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`filter-pill ${activeCat === cat ? "active" : ""}`}
+                onClick={() => setActiveCat(cat)}
               >
-                <div className="pillar-head">
-                  <h3>{pillar.title}</h3>
-                  <span className="pillar-tag">{pillar.tag}</span>
+                {activeCat === cat && (
+                  <motion.span
+                    layoutId="skillFilterBg"
+                    className="filter-pill-bg"
+                    transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                  />
+                )}
+                <span className="filter-pill-text">{cat}</span>
+              </button>
+            ))}
+          </motion.div>
+        </div>
+
+        <motion.div layout className="skill-cards-grid">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((skill, idx) => (
+              <motion.div
+                key={skill.name}
+                layout
+                className="skill-spotlight-card glass-card"
+                onMouseMove={handleMouseMove}
+                initial={{ opacity: 0, y: 42, scale: 0.92 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.55,
+                  delay: (idx % 4) * 0.06,
+                  ease: [0.16, 1, 0.3, 1]
+                }}
+                whileHover={{ y: -6, scale: 1.02 }}
+              >
+                <div className="skill-card-top">
+                  <span className="skill-tag">{skill.tag}</span>
+                  <span className="skill-pct">{skill.level}%</span>
                 </div>
-                <div className="skill-chips">
-                  {pillar.items.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
+
+                <h3 className="skill-bold-name">{skill.name}</h3>
+
+                <div className="skill-meter-track">
+                  <motion.div
+                    className="skill-meter-fill"
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: skill.level / 100 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.9, delay: 0.15 + (idx % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  />
                 </div>
               </motion.div>
-            );
-          })}
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+
+      {/* Bold Kinetic Display Ribbon */}
+      <div className="kinetic-ribbon-wrap" aria-hidden="true">
+        <div className="kinetic-ribbon-track">
+          {[...SKILLS, ...SKILLS].map((s, i) => (
+            <span key={`${s.name}-${i}`} className="ribbon-word">
+              {s.name.toUpperCase()} <i>&bull;</i>
+            </span>
+          ))}
         </div>
       </div>
     </section>
