@@ -1,140 +1,113 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Tahsein Rifath M — Developer & Data Analyst portfolio. Python, Flask, MySQL, Pandas, Scikit-learn, Power BI, MS Excel. Projects: AI Business Detective, Digital Lost & Found, Nehru Canteen System." />
-  <title>Tahsein Rifath M — Developer &amp; Data Analyst</title>
+  <meta name="description" content="Tahsein Rifath M — Developer & Data Analyst portfolio. Python, Flask, MySQL, Pandas, Scikit-learn, Power BI, MS Excel." />
+  <title>Tahsein Rifath M | Developer &amp; Data Analyst</title>
 
-  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
-  <!-- Top scroll progress indicator -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
 
-  <!-- Subtle architectural background grid -->
-  <div class="bg-grid" aria-hidden="true"></div>
-
-  <!-- Navigation -->
+  <!-- NAVBAR -->
   <header class="site-header" id="siteHeader">
     <nav class="nav-container" aria-label="Primary Navigation">
-      <a href="#home" class="brand" aria-label="Tahsein Rifath M Home">
-        <span class="brand-mark">TR</span>
-        <span class="brand-name">Tahsein Rifath<span class="accent-dot">.</span></span>
+      <a href="#home" class="brand">
+        <span class="brand-badge">TR</span>
+        <span class="brand-text">TAHSEIN <span>RIFATH</span></span>
       </a>
 
       <ul id="menu" class="nav-links">
+        <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Journey</a></li>
-        <li><a href="#certifications">Credentials</a></li>
+        <li><a href="#metrics">Metrics</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#certificates">Certificates</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <a href="TAHSEIN_REFATH_BSC_CS_DS_FRESHER_(CV).docx.pdf" download="TAHSEIN_REFATH_M_CV.pdf" class="nav-cta">
-          Resume
-        </a>
-
+        <a href="#contact" class="nav-cta">Let&rsquo;s Talk &rarr;</a>
         <button id="menuBtn" class="menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
+          <span></span><span></span><span></span>
         </button>
       </div>
     </nav>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- HERO -->
     <section id="home" class="hero reveal-section in-view">
+      <div class="hero-backdrop-img" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="status-pill">
+        <div class="hero-left">
+          <div class="eyebrow-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Immediate Joiner &bull; Thanjavur &rarr; Open to Bengaluru</span>
+            <span>AVAILABLE FOR HIRE &bull; B.SC. CS &amp; DATA SCIENCE</span>
           </div>
 
-          <h1 class="hero-title">
-            Hi, I&rsquo;m <span class="highlight-name">Tahsein Rifath M</span>.
+          <h1 class="hero-name">
+            <span class="name-white">Tahsein</span>
+            <span class="name-ember">Rifath M</span>
           </h1>
 
-          <div class="role-rotator">
-            <span class="role-prefix">Developer &amp; Data Analyst &mdash;</span>
-            <span class="typed-role" id="typedRole">Python &amp; Flask Developer</span><span class="cursor" aria-hidden="true">|</span>
+          <div class="role-line">
+            <span class="role-dash">&mdash;</span>
+            <span id="typedRole" class="typed-role">Data Analyst</span><span class="cursor" aria-hidden="true">|</span>
           </div>
 
-          <p class="hero-summary">
-            B.Sc. Computer Science with Data Science graduate (2026). I build full-stack web
-            applications with Python, Flask, and MySQL, and turn messy datasets into actionable
-            insights with Pandas, Scikit-learn, Power BI, and MS Excel.
+          <p class="hero-bio">
+            Turning raw data into actionable intelligence &amp; building full-stack Python
+            applications that solve real-world bottlenecks. Immediate joiner from
+            Thanjavur, open to Bengaluru &amp; remote roles.
           </p>
 
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
-              <span>Explore 3 Projects</span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-ember">View Projects &rarr;</a>
+            <a href="TAHSEIN_REFATH_BSC_CS_DS_FRESHER_(CV).docx.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-dark">View Resume</a>
+            <a href="TAHSEIN_REFATH_BSC_CS_DS_FRESHER_(CV).docx.pdf" download="TAHSEIN_REFATH_M_CV.pdf" class="btn btn-ghost">Download CV &darr;</a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://linkedin.com/in/tahsein-refath-m" target="_blank" rel="noopener noreferrer" class="social-sq" aria-label="LinkedIn" title="LinkedIn">in</a>
+            <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer" class="social-sq" aria-label="GitHub" title="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.13-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
             </a>
-            <a href="TAHSEIN_REFATH_BSC_CS_DS_FRESHER_(CV).docx.pdf" download="TAHSEIN_REFATH_M_CV.pdf" class="btn btn-secondary">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download Resume</span>
-            </a>
-            <button type="button" class="btn btn-ghost copy-trigger" data-copy="m.tahseinrifath@gmail.com">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>Copy Email</span>
-            </button>
+            <a href="mailto:m.tahseinrifath@gmail.com" class="social-sq" aria-label="Email" title="Email">&#9993;</a>
+            <a href="https://wa.me/919789530496" target="_blank" rel="noopener noreferrer" class="social-sq" aria-label="WhatsApp" title="WhatsApp">&#9742;</a>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="portrait-frame">
-            <div class="portrait-backdrop" aria-hidden="true"></div>
-            <img src="images/myphoto.jpg" alt="Portrait of Tahsein Rifath M" class="portrait-img" />
-            <div class="floating-badge badge-top">
-              <span class="badge-icon">&#127942;</span>
-              <div>
-                <strong>1st Place</strong>
-                <small>Celestra &rsquo;26 Expo</small>
-              </div>
+        <div class="hero-right">
+          <div class="profile-card">
+            <div class="pc-top">
+              <span class="pc-status"><i class="pulse-dot"></i> ONLINE</span>
+              <span class="pc-open">OPEN TO WORK</span>
             </div>
-            <div class="floating-badge badge-bottom">
-              <span class="badge-code">3 Apps</span>
-              <div>
-                <strong>Full-Stack &amp; AI</strong>
-                <small>2 ML Papers &bull; 5 Certs</small>
+            <div class="pc-photo-wrap">
+              <img src="images/myphoto.jpg" alt="Tahsein Rifath M" class="pc-photo" />
+              <div class="pc-photo-vignette" aria-hidden="true"></div>
+            </div>
+            <div class="pc-footer">
+              <div class="pc-id">
+                <strong>TAHSEIN RIFATH M</strong>
+                <span>B.Sc. CS &amp; Data Science &bull; 2026</span>
+              </div>
+              <div class="pc-tags">
+                <span>Python</span>
+                <span>Flask</span>
+                <span>Power BI</span>
+                <span>SQL</span>
               </div>
             </div>
           </div>
@@ -142,587 +115,433 @@
       </div>
     </section>
 
-    <!-- Tech Marquee Strip -->
-    <div class="tech-ticker" aria-label="Core Technologies">
-      <div class="ticker-track">
-        <span>Python</span><span class="sep">&bull;</span>
-        <span>Flask</span><span class="sep">&bull;</span>
-        <span>Pandas &amp; NumPy</span><span class="sep">&bull;</span>
-        <span>Scikit-learn</span><span class="sep">&bull;</span>
-        <span>Power BI</span><span class="sep">&bull;</span>
-        <span>MS Excel</span><span class="sep">&bull;</span>
-        <span>MySQL &amp; SQL</span><span class="sep">&bull;</span>
-        <span>Plotly</span><span class="sep">&bull;</span>
-        <span>R Programming</span><span class="sep">&bull;</span>
-        <span>JavaScript</span><span class="sep">&bull;</span>
-        <span>Agentic AI</span><span class="sep">&bull;</span>
-        <!-- Duplicate for seamless loop -->
-        <span>Python</span><span class="sep">&bull;</span>
-        <span>Flask</span><span class="sep">&bull;</span>
-        <span>Pandas &amp; NumPy</span><span class="sep">&bull;</span>
-        <span>Scikit-learn</span><span class="sep">&bull;</span>
-        <span>Power BI</span><span class="sep">&bull;</span>
-        <span>MS Excel</span><span class="sep">&bull;</span>
-        <span>MySQL &amp; SQL</span><span class="sep">&bull;</span>
-        <span>Plotly</span><span class="sep">&bull;</span>
-        <span>R Programming</span><span class="sep">&bull;</span>
-        <span>JavaScript</span><span class="sep">&bull;</span>
-        <span>Agentic AI</span><span class="sep">&bull;</span>
-      </div>
-    </div>
-
-    <!-- About Bento Section -->
+    <!-- ABOUT ME -->
     <section id="about" class="section reveal-section">
       <div class="container">
-        <div class="section-header">
-          <span class="section-index">01 / ABOUT &amp; HIGHLIGHTS</span>
-          <h2 class="section-title">Learning by Building, One Project at a Time</h2>
+        <div class="section-head-wrap">
+          <span class="ghost-title" aria-hidden="true">ABOUT ME</span>
+          <h2 class="sec-title">ABOUT <span>ME</span></h2>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-card bento-main">
-            <span class="card-kicker">Background</span>
-            <h3>Who I Am</h3>
-            <p>
-              I am <strong>Tahsein Refath M</strong>, a 2026 graduate in <strong>B.Sc. Computer Science
-              with Data Science</strong> (CGPA 7.1/10) from Nehru Arts and Science College, Bharathiar
-              University. Somewhere between my first &ldquo;Hello World&rdquo; and my final-year capstone,
-              programming stopped being coursework and became something I genuinely love building.
+        <div class="about-split">
+          <div class="about-left">
+            <p class="lead-p">
+              Final-year <strong>B.Sc. Computer Science with Data Science</strong> graduate (CGPA 7.1/10)
+              from Nehru Arts and Science College, Bharathiar University, with hands-on internship
+              experience as an <strong>R Programming Intern</strong> at Npro Technologies.
             </p>
-            <p>
-              Whether it&rsquo;s replacing long campus queues with a token-based <strong>Canteen Management
-              System</strong>, matching lost items across <strong>13 languages</strong>, or engineering an
-              <strong>AI Business Detective</strong> that cleans messy spreadsheets and detects profit
-              anomalies, I focus on turning real bottlenecks into tested, user-ready software.
+            <p class="body-p">
+              I have a proven track record of building and deploying full-stack Python &amp; Flask
+              applications alongside data analytics pipelines using Pandas, Scikit-learn, Plotly,
+              MySQL, Power BI, and MS Excel. My final-year project won <strong>1st Place at the
+              Celestra &rsquo;26 Software Expo</strong>, and I have co-authored <strong>two Machine
+              Learning research papers</strong>.
             </p>
-          </article>
 
-          <article class="bento-card bento-stat">
-            <span class="card-kicker">At a Glance</span>
-            <div class="mini-metrics">
-              <div><strong>3</strong><span>Full-Stack Apps</span></div>
-              <div><strong>2</strong><span>ML Research Papers</span></div>
-              <div><strong>5</strong><span>Certifications</span></div>
-              <div><strong>13</strong><span>App Languages</span></div>
+            <div class="stat-boxes">
+              <div class="stat-box">
+                <strong class="counter" data-target="3">3</strong><span>+</span>
+                <small>FULL-STACK APPS</small>
+              </div>
+              <div class="stat-box">
+                <strong class="counter" data-target="5">5</strong>
+                <small>CERTIFICATIONS</small>
+              </div>
+              <div class="stat-box">
+                <strong class="counter" data-target="2">2</strong>
+                <small>ML RESEARCH PAPERS</small>
+              </div>
+              <div class="stat-box">
+                <strong>1st</strong>
+                <small>CELESTRA &rsquo;26 EXPO</small>
+              </div>
             </div>
-          </article>
+          </div>
 
-          <article class="bento-card bento-focus">
-            <span class="card-kicker">Target Roles</span>
-            <ul class="focus-list">
-              <li><span class="focus-dot"></span><span><strong>Python Developer</strong> &mdash; Flask, MySQL, APIs</span></li>
-              <li><span class="focus-dot"></span><span><strong>Software Developer</strong> &mdash; Full-Stack Web Apps</span></li>
-              <li><span class="focus-dot"></span><span><strong>Data Analyst</strong> &mdash; Pandas, SQL, Power BI, R</span></li>
+          <aside class="focus-panel">
+            <span class="fp-kicker">FOCUS</span>
+            <h3>CRAFTING DATA &amp; WEB SYSTEMS</h3>
+            <ul class="fp-list">
+              <li>Full-Stack Python &amp; Flask Web Applications</li>
+              <li>Automated Data Cleaning &amp; Anomaly Detection</li>
+              <li>Interactive BI Dashboards (Power BI, Plotly, Excel)</li>
+              <li>Relational Database Design (MySQL &amp; SQL)</li>
+              <li>Prompt Engineering &amp; AI-Assisted Workflows</li>
             </ul>
-          </article>
+            <div class="fp-meta">
+              <div><span>Specialization</span><strong>Data &amp; Full-Stack</strong></div>
+              <div><span>Location</span><strong>Thanjavur / Bengaluru</strong></div>
+              <div><span>Status</span><strong class="status-green">Open to work</strong></div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Skills Matrix + Capability Radar -->
+    <!-- SKILLS -->
     <section id="skills" class="section reveal-section">
       <div class="container">
-        <div class="section-header">
-          <span class="section-index">02 / TECHNICAL ARSENAL</span>
-          <h2 class="section-title">Skills, Analytics &amp; Capability Radar</h2>
-          <p class="section-subtitle">Filter by domain to inspect my stack across backend, data analytics, frontend, and AI tooling.</p>
+        <div class="section-head-wrap">
+          <span class="ghost-title" aria-hidden="true">SKILLS</span>
+          <h2 class="sec-title">SKILLS<span>.</span></h2>
+          <p class="sec-sub">Core programming languages, data analytics tools, and full-stack frameworks I build with daily.</p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filter skills by category">
-          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (12)</button>
-          <button type="button" class="filter-btn" data-filter="backend" role="tab" aria-selected="false">Backend &amp; Data</button>
-          <button type="button" class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
-          <button type="button" class="filter-btn" data-filter="tools" role="tab" aria-selected="false">Tools &amp; AI</button>
-        </div>
+        <div class="skills-split">
+          <div class="skill-bars-col">
+            <div class="skill-group-card">
+              <div class="sg-head"><span class="sg-dot"></span> LANGUAGES &amp; DATABASES</div>
+              <div class="bar-list">
+                <div class="bar-item">
+                  <div class="bar-label"><span>Python</span><span>90%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="--w: 90%"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label"><span>MySQL / SQL</span><span>75%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="--w: 75%"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label"><span>HTML5 &amp; CSS3</span><span>85%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="--w: 85%"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label"><span>JavaScript</span><span>70%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="--w: 70%"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label"><span>R Programming</span><span>75%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="--w: 75%"></div></div>
+                </div>
+              </div>
+            </div>
 
-        <div class="skills-grid" id="skillsGrid">
-          <div class="skill-tile" data-category="backend">
-            <div class="skill-img-wrap"><img src="images/skills/python.jpg" alt="Python" loading="lazy" /></div>
-            <div class="skill-meta"><h4>Python</h4><span>90% &bull; Core Backend</span></div>
-          </div>
-          <div class="skill-tile" data-category="backend">
-            <div class="skill-img-wrap"><img src="images/skills/flask.jpg" alt="Python Flask" loading="lazy" /></div>
-            <div class="skill-meta"><h4>Flask</h4><span>80% &bull; Web Framework</span></div>
-          </div>
-          <div class="skill-tile" data-category="backend">
-            <div class="skill-img-wrap"><img src="images/skills/mysql.jpg" alt="MySQL" loading="lazy" /></div>
-            <div class="skill-meta"><h4>MySQL</h4><span>75% &bull; Relational DB</span></div>
-          </div>
-          <div class="skill-tile" data-category="backend">
-            <div class="skill-img-wrap"><img src="images/skills/sql.jpg" alt="SQL" loading="lazy" /></div>
-            <div class="skill-meta"><h4>SQL</h4><span>70% &bull; Queries &amp; Joins</span></div>
-          </div>
-          <div class="skill-tile" data-category="frontend">
-            <div class="skill-img-wrap"><img src="images/skills/html.jpg" alt="HTML5" loading="lazy" /></div>
-            <div class="skill-meta"><h4>HTML5</h4><span>85% &bull; Semantic UI</span></div>
-          </div>
-          <div class="skill-tile" data-category="frontend">
-            <div class="skill-img-wrap"><img src="images/skills/css.jpg" alt="CSS3" loading="lazy" /></div>
-            <div class="skill-meta"><h4>CSS3</h4><span>80% &bull; Responsive Design</span></div>
-          </div>
-          <div class="skill-tile" data-category="frontend">
-            <div class="skill-img-wrap"><img src="images/skills/javascript.jpg" alt="JavaScript" loading="lazy" /></div>
-            <div class="skill-meta"><h4>JavaScript</h4><span>70% &bull; Interactive DOM</span></div>
-          </div>
-          <div class="skill-tile" data-category="backend">
-            <div class="skill-img-wrap"><img src="images/skills/excel.jpg" alt="MS Excel" loading="lazy" /></div>
-            <div class="skill-meta"><h4>MS Excel</h4><span>75% &bull; Pivots &amp; VLOOKUP</span></div>
-          </div>
-          <div class="skill-tile" data-category="backend">
-            <div class="skill-img-wrap"><img src="images/skills/powerbi.jpg" alt="Power BI" loading="lazy" /></div>
-            <div class="skill-meta"><h4>Power BI</h4><span>65% &bull; Visual Dashboards</span></div>
-          </div>
-          <div class="skill-tile" data-category="tools">
-            <div class="skill-img-wrap"><img src="images/skills/vscode.jpg" alt="VS Code" loading="lazy" /></div>
-            <div class="skill-meta"><h4>VS Code</h4><span>85% &bull; Primary IDE</span></div>
-          </div>
-          <div class="skill-tile" data-category="tools">
-            <div class="skill-img-wrap"><img src="images/skills/github.jpg" alt="GitHub" loading="lazy" /></div>
-            <div class="skill-meta"><h4>GitHub</h4><span>70% &bull; Version Control</span></div>
-          </div>
-          <div class="skill-tile" data-category="tools">
-            <div class="skill-img-wrap"><img src="images/skills/agentic-ai.jpg" alt="Agentic AI" loading="lazy" /></div>
-            <div class="skill-meta"><h4>Agentic AI</h4><span>60% &bull; AI Workflows</span></div>
-          </div>
-        </div>
-
-        <!-- Data Analytics & Capability Radar Split -->
-        <div class="analytics-radar-grid">
-          <div class="analytics-box">
-            <span class="card-kicker">Data &amp; AI Capabilities</span>
-            <h3>Analytics &amp; Prompt Engineering</h3>
-            <p>
-              Combining statistical rigor in Python and R with human-led AI collaboration
-              (Claude, ChatGPT, Gemini, Antigravity) to deliver clean, verified software faster.
-            </p>
-            <div class="tag-list">
-              <span>Pandas &amp; NumPy</span>
-              <span>Scikit-learn</span>
-              <span>Plotly</span>
-              <span>Tableau</span>
-              <span>R (dplyr, ggplot2)</span>
-              <span>Data Cleaning</span>
-              <span>KPI Tracking</span>
-              <span>Prompt Engineering</span>
+            <div class="skill-group-card">
+              <div class="sg-head"><span class="sg-dot"></span> DATA, AI &amp; FRAMEWORKS</div>
+              <div class="bar-list">
+                <div class="bar-item">
+                  <div class="bar-label"><span>Python Flask &amp; Jinja2</span><span>80%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="--w: 80%"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label"><span>Pandas, NumPy &amp; Scikit-learn</span><span>82%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="--w: 82%"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label"><span>MS Excel &amp; Power BI</span><span>75%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="--w: 75%"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label"><span>Plotly &amp; Data Visualization</span><span>78%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="--w: 78%"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label"><span>Agentic AI &amp; Prompting</span><span>75%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="--w: 75%"></div></div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="radar-card">
-            <div class="radar-info">
-              <span class="card-kicker">Capability Radar</span>
-              <h4>5 Core Pillars</h4>
-              <p>Hover or focus any node to inspect proficiency.</p>
-              <div id="radarReadout" class="radar-readout">Python &amp; Backend &mdash; <strong>90%</strong></div>
-            </div>
-            <div class="radar-wrap">
-              <svg class="radar-svg" viewBox="0 0 260 240" aria-label="Skill capability radar chart">
-                <polygon class="radar-ring" points="130,30 215,92 183,192 77,192 45,92" />
-                <polygon class="radar-ring" points="130,60 186,101 165,167 95,167 74,101" />
-                <polygon class="radar-ring" points="130,90 158,110 147,143 113,143 102,110" />
-                <line class="radar-axis" x1="130" y1="120" x2="130" y2="30" />
-                <line class="radar-axis" x1="130" y1="120" x2="215" y2="92" />
-                <line class="radar-axis" x1="130" y1="120" x2="183" y2="192" />
-                <line class="radar-axis" x1="130" y1="120" x2="77" y2="192" />
-                <line class="radar-axis" x1="130" y1="120" x2="45" y2="92" />
-                <polygon class="radar-poly" points="130,39 198,98 171,176 89,176 62,98" />
-                <circle class="radar-dot" cx="130" cy="39" r="5.5" tabindex="0" data-label="Python &amp; Backend" data-score="90%" />
-                <circle class="radar-dot" cx="198" cy="98" r="5.5" tabindex="0" data-label="Data &amp; AI (Pandas / ML)" data-score="82%" />
-                <circle class="radar-dot" cx="171" cy="176" r="5.5" tabindex="0" data-label="Web Frontend (HTML/CSS/JS)" data-score="80%" />
-                <circle class="radar-dot" cx="89" cy="176" r="5.5" tabindex="0" data-label="SQL &amp; Databases" data-score="75%" />
-                <circle class="radar-dot" cx="62" cy="98" r="5.5" tabindex="0" data-label="BI &amp; Tools (Power BI / Git)" data-score="78%" />
-                <text x="130" y="18" text-anchor="middle">Backend</text>
-                <text x="226" y="95" text-anchor="start">Data</text>
-                <text x="190" y="212" text-anchor="middle">Frontend</text>
-                <text x="70" y="212" text-anchor="middle">SQL</text>
-                <text x="34" y="95" text-anchor="end">Tools</text>
+          <!-- 4 Circular Radial Progress Rings -->
+          <div class="radial-grid">
+            <div class="radial-card">
+              <svg class="radial-svg" width="110" height="110" viewBox="0 0 110 110">
+                <circle class="r-bg" cx="55" cy="55" r="44"></circle>
+                <circle class="r-fg" cx="55" cy="55" r="44" style="--pct: 90"></circle>
               </svg>
+              <div class="radial-val">90%</div>
+              <span>Python</span>
+            </div>
+
+            <div class="radial-card">
+              <svg class="radial-svg" width="110" height="110" viewBox="0 0 110 110">
+                <circle class="r-bg" cx="55" cy="55" r="44"></circle>
+                <circle class="r-fg" cx="55" cy="55" r="44" style="--pct: 82"></circle>
+              </svg>
+              <div class="radial-val">82%</div>
+              <span>Data &amp; ML</span>
+            </div>
+
+            <div class="radial-card">
+              <svg class="radial-svg" width="110" height="110" viewBox="0 0 110 110">
+                <circle class="r-bg" cx="55" cy="55" r="44"></circle>
+                <circle class="r-fg" cx="55" cy="55" r="44" style="--pct: 80"></circle>
+              </svg>
+              <div class="radial-val">80%</div>
+              <span>Flask &amp; Web</span>
+            </div>
+
+            <div class="radial-card">
+              <svg class="radial-svg" width="110" height="110" viewBox="0 0 110 110">
+                <circle class="r-bg" cx="55" cy="55" r="44"></circle>
+                <circle class="r-fg" cx="55" cy="55" r="44" style="--pct: 75"></circle>
+              </svg>
+              <div class="radial-val">75%</div>
+              <span>SQL &amp; Power BI</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Featured Projects Section (All 3 Projects) -->
+    <!-- SELECTED WORK (PROJECTS) -->
     <section id="projects" class="section reveal-section">
       <div class="container">
-        <div class="section-header">
-          <span class="section-index">03 / FEATURED WORK</span>
-          <h2 class="section-title">Full-Stack &amp; AI Projects</h2>
-          <p class="section-subtitle">Three complete Python &amp; Flask applications solving real-world campus and business problems.</p>
+        <div class="section-head-wrap">
+          <span class="ghost-title" aria-hidden="true">PROJECTS</span>
+          <h2 class="sec-title">SELECTED <span>WORK</span></h2>
+          <p class="sec-sub">Full-stack Python, Flask, and Data Analytics applications &mdash; each engineered to solve a real problem.</p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
-          <button type="button" class="proj-filter-btn active" data-proj-filter="all" role="tab" aria-selected="true">All (3)</button>
-          <button type="button" class="proj-filter-btn" data-proj-filter="fullstack" role="tab" aria-selected="false">Full-Stack Web (3)</button>
-          <button type="button" class="proj-filter-btn" data-proj-filter="ai-data" role="tab" aria-selected="false">AI &amp; Data (1)</button>
-        </div>
-
-        <div class="projects-stack">
-          <!-- Project 1: AI Business Detective -->
-          <article class="project-showcase" data-proj-category="fullstack ai-data">
-            <div class="project-info">
-              <div class="project-badges">
-                <span class="pill pill-accent">Project 01 &bull; AI &amp; Data Analytics</span>
-                <span class="pill">48 Automated Tests</span>
-              </div>
-              <h3>AI Business Detective</h3>
-              <p class="project-desc">
-                An AI-powered business performance analysis system that ingests messy sales files
-                across <strong>6+ formats</strong> (CSV, Excel, ODS, JSON, PDF, Power BI), cleans
-                them automatically, detects anomalies with <strong>Robust Z-Score &amp; Isolation Forest</strong>,
-                and explains profit shifts in plain English.
-              </p>
-              <ul class="feature-list">
-                <li>Interactive Plotly dashboard: region &times; product heatmaps, discount-margin &amp; trend analysis</li>
-                <li>Deterministic plain-English explainer + optional Claude AI narrative &amp; What-If Lab</li>
-                <li>Self-contained HTML/PDF report exports and Business Health Score</li>
-              </ul>
-              <div class="stack-pills">
-                <span>Python</span><span>Flask</span><span>Pandas</span><span>Scikit-learn</span><span>Plotly</span><span>SQLite / PostgreSQL</span><span>Claude AI</span>
-              </div>
-              <div class="proj-actions">
-                <button type="button" class="btn btn-primary js-open-modal" data-template="tpl-detective">View Architecture &amp; Details</button>
-                <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub &nearr;</a>
-              </div>
-            </div>
-
-            <div class="project-mockup" aria-hidden="true">
-              <div class="mockup-window">
-                <div class="mockup-bar">
-                  <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-                  <span class="mockup-url">ai-business-detective/insights</span>
-                </div>
-                <div class="mockup-body">
-                  <div class="token-card">
-                    <div class="token-top">
-                      <span class="token-label">ANOMALY &amp; HEALTH SCORE</span>
-                      <span class="token-status">VERIFIED</span>
-                    </div>
-                    <div class="token-number">84 / 100</div>
-                    <div class="token-items">
-                      <div><span>Top Driver: South Region</span><span>+18.4%</span></div>
-                      <div><span>Anomalies Flagged (MAD)</span><span>3 Days</span></div>
-                    </div>
-                    <div class="token-progress"><div class="token-progress-fill" style="width: 84%"></div></div>
-                    <div class="token-footer">
-                      <span>48/48 pytest passed</span>
-                      <span>CSV &bull; XLSX &bull; PBIX</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: Digital Lost & Found System -->
-          <article class="project-showcase" data-proj-category="fullstack">
-            <div class="project-info">
-              <div class="project-badges">
-                <span class="pill pill-accent">Project 02 &bull; Smart Matching</span>
-                <span class="pill">13 Languages (incl. RTL Arabic)</span>
-              </div>
-              <h3>Digital Lost &amp; Found System</h3>
-              <p class="project-desc">
-                A centralized web platform to report lost and found items, manage personal reports
-                from a secure dashboard, and automatically surface likely matches using a
-                <strong>5-factor weighted similarity engine</strong>.
-              </p>
-              <ul class="feature-list">
-                <li>Weighted matching: Item Name (40%), Category (20%), Location (20%), Description (10%), Date (10%)</li>
-                <li>Classifies matches into High (&ge;75%), Medium (50&ndash;74%), and Possible (40&ndash;49%)</li>
-                <li>Session-protected routes, sanitized image uploads, and 13-language JSON i18n</li>
-              </ul>
-              <div class="stack-pills">
-                <span>Python</span><span>Flask</span><span>MySQL</span><span>Jinja2</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span>
-              </div>
-              <div class="proj-actions">
-                <button type="button" class="btn btn-primary js-open-modal" data-template="tpl-lostfound">View Matching Engine &amp; Details</button>
-                <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub &nearr;</a>
-              </div>
-            </div>
-
-            <div class="project-mockup" aria-hidden="true">
-              <div class="mockup-window">
-                <div class="mockup-bar">
-                  <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-                  <span class="mockup-url">lost-and-found.app/matches</span>
-                </div>
-                <div class="mockup-body">
-                  <div class="token-card">
-                    <div class="token-top">
-                      <span class="token-label">SMART SIMILARITY MATCH</span>
-                      <span class="token-status">HIGH 88%</span>
-                    </div>
-                    <div class="token-number">Match #09</div>
-                    <div class="token-items">
-                      <div><span>Item: Blue Dell Backpack</span><span>40%</span></div>
-                      <div><span>Location &amp; Category</span><span>40%</span></div>
-                    </div>
-                    <div class="token-progress"><div class="token-progress-fill" style="width: 88%"></div></div>
-                    <div class="token-footer">
-                      <span>13 Languages Supported</span>
-                      <span>MySQL + Flask</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: Nehru Canteen Management System -->
-          <article class="project-showcase" data-proj-category="fullstack">
-            <div class="project-info">
-              <div class="project-badges">
-                <span class="pill pill-accent">Project 03 &bull; &#127942; 1st Place Celestra &rsquo;26</span>
-                <span class="pill">Final-Year Capstone</span>
-              </div>
-              <h3>Nehru Canteen Management System</h3>
-              <p class="project-desc">
-                Developed for Nehru College to eliminate counter queues. Students and staff browse
-                live food categories, order online, complete payments, and receive digital tokens
-                with live order status tracking and staff sales reports.
-              </p>
-              <ul class="feature-list">
-                <li>Online ordering with dynamic food category management</li>
-                <li>Automated digital token generation &amp; real-time pickup status tracking</li>
-                <li>Won 1st Place at Celestra &rsquo;26 Software Expo, Nehru Arts &amp; Science College</li>
-              </ul>
-              <div class="stack-pills">
-                <span>Python</span><span>Flask</span><span>MySQL</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span>
-              </div>
-              <div class="proj-actions">
-                <button type="button" class="btn btn-primary js-open-modal" data-template="tpl-canteen">View Full Details</button>
-                <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub &nearr;</a>
-              </div>
-            </div>
-
-            <div class="project-mockup" aria-hidden="true">
-              <div class="mockup-window">
-                <div class="mockup-bar">
-                  <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-                  <span class="mockup-url">nehru-canteen.app/tokens</span>
-                </div>
-                <div class="mockup-body">
-                  <div class="token-card">
-                    <div class="token-top">
-                      <span class="token-label">DIGITAL ORDER TOKEN</span>
-                      <span class="token-status">READY</span>
-                    </div>
-                    <div class="token-number">#TKN-042</div>
-                    <div class="token-items">
-                      <div><span>Veg Meals &times; 1</span><span>&#8377;60</span></div>
-                      <div><span>Filter Coffee &times; 2</span><span>&#8377;30</span></div>
-                    </div>
-                    <div class="token-progress"><div class="token-progress-fill" style="width: 92%"></div></div>
-                    <div class="token-footer">
-                      <span>Counter 02 &bull; Paid</span>
-                      <span>Live Tracking</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience, Education & Research Section -->
-    <section id="experience" class="section reveal-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index">04 / JOURNEY &amp; RESEARCH</span>
-          <h2 class="section-title">Experience, Education &amp; Research</h2>
-        </div>
-
-        <div class="journey-two-col">
-          <!-- Internship -->
-          <article class="timeline-card">
-            <div class="timeline-top">
-              <div>
-                <span class="card-kicker">Internship</span>
-                <h3>R Programming Intern</h3>
-                <p class="company-name">Npro Technologies &mdash; Bangalore (Remote)</p>
-              </div>
-              <span class="date-badge">24 Nov &ndash; 08 Dec 2024</span>
-            </div>
-            <p class="timeline-desc">
-              Completed an intensive R Programming with Data Science internship: cleaned and
-              reshaped raw datasets with <code>dplyr</code> and <code>tidyr</code>, performed
-              statistical analysis, and built visualizations using <code>ggplot2</code>.
-            </p>
-            <div class="stack-pills">
-              <span>R</span><span>dplyr</span><span>ggplot2</span><span>tidyr</span><span>Data Cleaning</span>
-            </div>
-          </article>
-
-          <!-- Education -->
-          <article class="timeline-card">
-            <div class="timeline-top">
-              <div>
-                <span class="card-kicker">Education</span>
-                <h3>B.Sc. Computer Science with Data Science</h3>
-                <p class="company-name">Nehru Arts and Science College &middot; Bharathiar University</p>
-              </div>
-              <span class="date-badge">Class of 2026 &bull; CGPA 7.1</span>
-            </div>
-            <p class="timeline-desc">
-              Core coursework in programming, relational databases, web development, and data
-              analysis. Built the 1st-place winning Nehru Canteen Management System as my final-year project.
-            </p>
-            <div class="stack-pills">
-              <span>Python</span><span>SQL</span><span>Web Dev</span><span>Data Analysis</span>
-            </div>
-          </article>
-
-          <!-- Research Papers -->
-          <article class="timeline-card">
-            <div class="timeline-top">
-              <div>
-                <span class="card-kicker">Research</span>
-                <h3>Machine Learning Research Papers</h3>
-                <p class="company-name">Co-authored Academic Research</p>
-              </div>
-              <span class="date-badge">2 Papers</span>
-            </div>
-            <p class="timeline-desc">
-              Co-authored two machine learning research papers during my B.Sc. program, applying
-              data preprocessing, feature analysis, and model evaluation.
-            </p>
-            <div class="stack-pills">
-              <span>Machine Learning</span><span>Feature Analysis</span><span>Research</span>
-            </div>
-          </article>
-
-          <!-- Hackathon -->
-          <article class="timeline-card">
-            <div class="timeline-top">
-              <div>
-                <span class="card-kicker">Hackathon</span>
-                <h3>Home Decoration &amp; Organisation Hackathon</h3>
-                <p class="company-name">Collaborative Rapid Prototyping</p>
-              </div>
-              <span class="date-badge">Sep 2025</span>
-            </div>
-            <p class="timeline-desc">
-              Collaborated under time constraints to design and prototype a structured solution
-              for home decoration and space organisation workflows.
-            </p>
-            <div class="stack-pills">
-              <span>Rapid Prototyping</span><span>Problem Solving</span><span>Teamwork</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Certifications & Achievements Section -->
-    <section id="certifications" class="section reveal-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index">05 / CREDENTIALS</span>
-          <h2 class="section-title">Achievements &amp; Certifications</h2>
-        </div>
-
-        <article class="award-banner">
-          <div class="award-icon" aria-hidden="true">&#127942;</div>
-          <div class="award-body">
-            <span class="award-tag">First Place Winner &bull; 2026</span>
-            <h3>Software Expo &mdash; Celestra &rsquo;26 Technical Fest</h3>
-            <p>Nehru Arts and Science College &bull; Awarded 1st Place for the Nehru Canteen Management System.</p>
+        <div class="proj-controls">
+          <div class="filter-pills" role="tablist" aria-label="Filter projects">
+            <button type="button" class="f-pill active" data-filter="all" role="tab" aria-selected="true">All (3)</button>
+            <button type="button" class="f-pill" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack (3)</button>
+            <button type="button" class="f-pill" data-filter="ai" role="tab" aria-selected="false">AI &amp; Analytics (1)</button>
           </div>
-        </article>
+          <div class="proj-search-wrap">
+            <input type="search" id="projSearch" placeholder="Search projects or tech..." aria-label="Search projects" />
+          </div>
+        </div>
+
+        <div class="proj-list" id="projList">
+          <article class="proj-row" data-cat="fullstack ai" data-keywords="ai business detective python flask pandas scikit-learn plotly claude anomaly">
+            <div class="proj-num">01</div>
+            <div class="proj-main">
+              <h3>AI BUSINESS DETECTIVE</h3>
+              <p>
+                AI-powered business performance analysis system ingesting 6+ file formats (CSV, Excel, ODS, JSON, PDF, Power BI)
+                with automated cleaning, Robust Z-Score &amp; Isolation Forest anomaly detection, Plotly dashboards, and plain-English explanations.
+              </p>
+              <div class="proj-tags">
+                <span>Python</span><span>Flask</span><span>Pandas</span><span>Scikit-learn</span><span>Plotly</span><span>Claude AI</span>
+              </div>
+            </div>
+            <div class="proj-action">
+              <button type="button" class="case-btn js-open-modal" data-tpl="tpl-detective">View Case Study &rarr;</button>
+            </div>
+          </article>
+
+          <article class="proj-row" data-cat="fullstack" data-keywords="digital lost found system flask mysql jinja2 matching 13 languages arabic">
+            <div class="proj-num">02</div>
+            <div class="proj-main">
+              <h3>DIGITAL LOST &amp; FOUND SYSTEM</h3>
+              <p>
+                Centralized web platform to report lost and found items with a 5-factor weighted similarity matching engine
+                (Name 40%, Category 20%, Location 20%, Description 10%, Date 10%) and a 13-language interface including RTL Arabic.
+              </p>
+              <div class="proj-tags">
+                <span>Python</span><span>Flask</span><span>MySQL</span><span>Jinja2</span><span>JavaScript</span><span>13 Languages</span>
+              </div>
+            </div>
+            <div class="proj-action">
+              <button type="button" class="case-btn js-open-modal" data-tpl="tpl-lostfound">View Case Study &rarr;</button>
+            </div>
+          </article>
+
+          <article class="proj-row" data-cat="fullstack" data-keywords="nehru canteen management system flask mysql tokens ordering celestra">
+            <div class="proj-num">03</div>
+            <div class="proj-main">
+              <h3>NEHRU CANTEEN MANAGEMENT SYSTEM</h3>
+              <p>
+                Full-stack campus food ordering platform replacing counter queues with online menus, payments, automated digital
+                tokens, live order tracking, and sales reports. Won <strong>1st Place at Celestra &rsquo;26 Software Expo</strong>.
+              </p>
+              <div class="proj-tags">
+                <span>Python</span><span>Flask</span><span>MySQL</span><span>HTML5</span><span>CSS3</span><span>1st Place &rsquo;26</span>
+              </div>
+            </div>
+            <div class="proj-action">
+              <button type="button" class="case-btn js-open-modal" data-tpl="tpl-canteen">View Case Study &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS & ACTIVITY -->
+    <section id="metrics" class="section reveal-section">
+      <div class="container">
+        <div class="section-head-wrap">
+          <span class="ghost-title" aria-hidden="true">METRICS</span>
+          <h2 class="sec-title">GITHUB &amp; ML <span>ACTIVITY</span></h2>
+          <p class="sec-sub">Engineering output across full-stack applications, automated testing, and academic ML research.</p>
+        </div>
+
+        <div class="metrics-kpi-grid">
+          <div class="kpi-card"><span>FULL-STACK APPS</span><strong>3+</strong><small>Production-ready Flask builds</small></div>
+          <div class="kpi-card"><span>AUTOMATED TESTS</span><strong>48</strong><small>Pytest suite in AI Detective</small></div>
+          <div class="kpi-card"><span>PRIMARY STACK</span><strong>PYTHON / BI</strong><small>Flask, Pandas, Power BI</small></div>
+          <div class="kpi-card"><span>RESEARCH &amp; EVENTS</span><strong>2 + 1</strong><small>2 ML Papers &bull; 1 Hackathon</small></div>
+        </div>
+
+        <div class="metrics-bottom-grid">
+          <div class="metric-panel">
+            <div class="sg-head"><span class="sg-dot"></span> LANGUAGE &amp; TOOL BREAKDOWN</div>
+            <div class="bar-list">
+              <div class="bar-item">
+                <div class="bar-label"><span>Python (Flask, Pandas, ML)</span><span>52%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="--w: 52%"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-label"><span>HTML5 / CSS3 / JavaScript</span><span>24%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="--w: 24%"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-label"><span>SQL / MySQL / SQLite</span><span>14%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="--w: 14%"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-label"><span>R Programming &amp; BI</span><span>10%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="--w: 10%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-panel">
+            <div class="sg-head"><span class="sg-dot"></span> RESEARCH &amp; HACKATHON HIGHLIGHTS</div>
+            <ul class="research-list">
+              <li>
+                <strong>2 Co-authored ML Research Papers</strong>
+                <span>Applied data preprocessing, feature analysis, and model evaluation during B.Sc. CS &amp; Data Science.</span>
+              </li>
+              <li>
+                <strong>Home Decoration &amp; Organisation Hackathon (Sep 2025)</strong>
+                <span>Collaborated under time constraints to prototype structured space-organisation workflows.</span>
+              </li>
+            </ul>
+            <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Explore GitHub Repos &nearr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & EXPERIENCE -->
+    <section id="education" class="section reveal-section">
+      <div class="container">
+        <div class="section-head-wrap">
+          <span class="ghost-title" aria-hidden="true">EDUCATION</span>
+          <h2 class="sec-title">EDUCATION <span>&amp; INTERNSHIP</span></h2>
+        </div>
+
+        <div class="edu-stack">
+          <article class="edu-card">
+            <div class="edu-icon">&#127891;</div>
+            <div class="edu-body">
+              <div class="edu-top">
+                <span class="edu-date">CLASS OF 2026 &bull; BHARATHIAR UNIVERSITY</span>
+                <span class="edu-badge">CGPA 7.1 / 10</span>
+              </div>
+              <h3>BACHELOR OF SCIENCE IN COMPUTER SCIENCE WITH DATA SCIENCE</h3>
+              <p>Nehru Arts and Science College &bull; Programming, Databases, Full-Stack Web Development &amp; Data Analysis.</p>
+            </div>
+          </article>
+
+          <article class="edu-card">
+            <div class="edu-icon">&#128187;</div>
+            <div class="edu-body">
+              <div class="edu-top">
+                <span class="edu-date">24 NOV &ndash; 08 DEC 2024 &bull; REMOTE, BANGALORE</span>
+                <span class="edu-badge">INTERNSHIP</span>
+              </div>
+              <h3>R PROGRAMMING INTERN &mdash; NPRO TECHNOLOGIES</h3>
+              <p>Data cleaning, statistical analysis, and visual storytelling using R, <code>dplyr</code>, <code>tidyr</code>, and <code>ggplot2</code>.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certificates" class="section reveal-section">
+      <div class="container">
+        <div class="section-head-wrap">
+          <span class="ghost-title" aria-hidden="true">CERTIFICATES</span>
+          <h2 class="sec-title">CERTIFICATIONS <span>&amp; AWARDS</span></h2>
+        </div>
 
         <div class="cert-grid">
-          <article class="cert-item">
-            <span class="cert-year">2025</span>
-            <h3>Full Stack Development using MERN</h3>
-            <p>Nehru Arts and Science College</p>
+          <article class="cert-card cert-winner">
+            <span class="cert-tag">1ST PLACE &bull; 2026</span>
+            <h3>SOFTWARE EXPO &mdash; CELESTRA &rsquo;26</h3>
+            <p>Nehru Arts &amp; Science College &bull; Nehru Canteen System</p>
           </article>
-          <article class="cert-item">
-            <span class="cert-year">2025</span>
-            <h3>R Programming</h3>
+
+          <article class="cert-card">
+            <span class="cert-tag">IBM &bull; COURSERA &bull; 2024</span>
+            <h3>PYTHON FOR DATA SCIENCE, AI &amp; DEVELOPMENT</h3>
+            <p>Python, Data Structures &amp; Data Engineering</p>
+          </article>
+
+          <article class="cert-card">
+            <span class="cert-tag">IIT BOMBAY &bull; 2025</span>
+            <h3>R PROGRAMMING</h3>
             <p>Spoken Tutorial, IIT Bombay</p>
           </article>
-          <article class="cert-item">
-            <span class="cert-year">2025</span>
-            <h3>IoT Edge Computing &amp; IoT Analytics</h3>
-            <p>Infosys Springboard</p>
+
+          <article class="cert-card">
+            <span class="cert-tag">INFOSYS SPRINGBOARD &bull; 2025</span>
+            <h3>IOT EDGE COMPUTING &amp; IOT ANALYTICS</h3>
+            <p>Edge Architecture &amp; Sensor Analytics</p>
           </article>
-          <article class="cert-item">
-            <span class="cert-year">2024</span>
-            <h3>Python for Data Science, AI &amp; Development</h3>
-            <p>IBM &bull; Coursera</p>
+
+          <article class="cert-card">
+            <span class="cert-tag">NASC &bull; 2025</span>
+            <h3>FULL STACK DEVELOPMENT USING MERN</h3>
+            <p>Nehru Arts and Science College</p>
           </article>
-          <article class="cert-item">
-            <span class="cert-year">2024</span>
-            <h3>Introduction to Java</h3>
-            <p>LearnQuest &bull; Coursera</p>
+
+          <article class="cert-card">
+            <span class="cert-tag">LEARNQUEST &bull; COURSERA &bull; 2024</span>
+            <h3>INTRODUCTION TO JAVA</h3>
+            <p>Object-Oriented Programming Fundamentals</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- CONTACT -->
     <section id="contact" class="section reveal-section">
       <div class="container">
-        <div class="section-header">
-          <span class="section-index">06 / GET IN TOUCH</span>
-          <h2 class="section-title">Let&rsquo;s Work Together</h2>
-          <p class="section-subtitle">Immediate joiner &bull; Open to Python Developer, Software Developer &amp; Data Analyst roles.</p>
+        <div class="section-head-wrap">
+          <span class="ghost-title" aria-hidden="true">CONTACT</span>
+          <h2 class="sec-title">LET&rsquo;S <span>CONNECT</span></h2>
+          <p class="sec-sub">Open to Python Developer, Software Developer &amp; Data Analyst opportunities.</p>
         </div>
 
-        <div class="contact-grid">
-          <div class="contact-details">
-            <div class="contact-card">
-              <span class="contact-label">Email</span>
-              <div class="contact-value-row">
+        <div class="contact-split">
+          <div class="contact-cards">
+            <div class="c-card">
+              <span>EMAIL</span>
+              <div class="c-row">
                 <a href="mailto:m.tahseinrifath@gmail.com">m.tahseinrifath@gmail.com</a>
-                <button type="button" class="mini-copy copy-trigger" data-copy="m.tahseinrifath@gmail.com" aria-label="Copy email address">Copy</button>
+                <button type="button" class="copy-btn copy-trigger" data-copy="m.tahseinrifath@gmail.com">Copy</button>
               </div>
             </div>
-
-            <div class="contact-card">
-              <span class="contact-label">Phone / WhatsApp</span>
-              <div class="contact-value-row">
+            <div class="c-card">
+              <span>PHONE / WHATSAPP</span>
+              <div class="c-row">
                 <a href="tel:+919789530496">+91 9789530496</a>
-                <button type="button" class="mini-copy copy-trigger" data-copy="+91 9789530496" aria-label="Copy phone number">Copy</button>
+                <button type="button" class="copy-btn copy-trigger" data-copy="+91 9789530496">Copy</button>
               </div>
             </div>
-
-            <div class="contact-card">
-              <span class="contact-label">Profiles &amp; Resume</span>
-              <div class="social-row">
-                <a href="https://linkedin.com/in/tahsein-refath-m" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn &nearr;</a>
-                <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub &nearr;</a>
-                <a href="https://wa.me/919789530496" target="_blank" rel="noopener noreferrer" class="social-pill">WhatsApp &nearr;</a>
-                <a href="TAHSEIN_REFATH_BSC_CS_DS_FRESHER_(CV).docx.pdf" download="TAHSEIN_REFATH_M_CV.pdf" class="social-pill accent">Download CV &darr;</a>
+            <div class="c-card">
+              <span>DIRECT LINKS</span>
+              <div class="c-links">
+                <a href="https://linkedin.com/in/tahsein-refath-m" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+                <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                <a href="https://wa.me/919789530496" target="_blank" rel="noopener noreferrer">WhatsApp &nearr;</a>
               </div>
             </div>
           </div>
 
           <form class="contact-form" target="_blank" action="https://formsubmit.co/m.tahseinrifath@gmail.com" method="POST">
-            <div class="form-row">
-              <div class="field">
-                <label for="nameInput">Full Name</label>
-                <input id="nameInput" type="text" name="name" placeholder="Your name" required />
-              </div>
-              <div class="field">
-                <label for="emailInput">Email Address</label>
-                <input id="emailInput" type="email" name="email" placeholder="you@example.com" required />
-              </div>
+            <div class="f-row">
+              <input type="text" name="name" placeholder="Your Name" required />
+              <input type="email" name="email" placeholder="Your Email" required />
             </div>
-            <div class="field">
-              <label for="messageInput">Message</label>
-              <textarea id="messageInput" name="message" rows="5" placeholder="Tell me about the role or project..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary submit-btn">
-              <span>Send Email Message</span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <line x1="22" y1="2" x2="11" y2="13"></line>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-              </svg>
-            </button>
+            <textarea name="message" rows="5" placeholder="Tell me about the role or project..." required></textarea>
+            <button type="submit" class="btn btn-ember btn-full">Send Message &rarr;</button>
           </form>
         </div>
       </div>
@@ -731,12 +550,46 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Tahsein Rifath M. Built with precision.</p>
-      <a href="#home" class="back-top" aria-label="Back to top">Back to top &uarr;</a>
+      <p>&copy; 2026 TAHSEIN RIFATH M &bull; BUILT WITH PRECISION</p>
+      <a href="#home">BACK TO TOP &uarr;</a>
     </div>
   </footer>
 
-  <!-- Project Detail Modal -->
+  <!-- FLOATING AI ASSISTANT TRIGGER & DRAWER -->
+  <button type="button" id="aiToggleBtn" class="ai-fab" aria-label="Ask Tahsein AI Assistant">
+    <span class="ai-fab-dot"></span>
+    <span>ASK TAHSEIN AI</span>
+  </button>
+
+  <aside id="aiDrawer" class="ai-drawer" aria-hidden="true" aria-label="Tahsein AI Portfolio Assistant">
+    <div class="ai-head">
+      <div class="ai-title">
+        <span class="ai-badge">AI</span>
+        <div>
+          <strong>TAHSEIN AI</strong>
+          <small>PORTFOLIO ASSISTANT</small>
+        </div>
+      </div>
+      <button type="button" id="aiCloseBtn" class="ai-close" aria-label="Close AI Assistant">&times;</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg bot">
+        Hi! I&rsquo;m Tahsein&rsquo;s Portfolio Assistant. Ask me about his projects, skills, internship, or how to hire him.
+      </div>
+    </div>
+    <div class="ai-chips" id="aiChips">
+      <button type="button" data-q="projects">Tell me about AI Business Detective</button>
+      <button type="button" data-q="skills">What are his core skills?</button>
+      <button type="button" data-q="award">Internship &amp; awards?</button>
+      <button type="button" data-q="contact">How can I contact him?</button>
+    </div>
+    <form id="aiForm" class="ai-input-row">
+      <input type="text" id="aiInput" placeholder="Ask about projects, Python, Power BI..." autocomplete="off" />
+      <button type="submit" aria-label="Send question">&rarr;</button>
+    </form>
+  </aside>
+
+  <!-- CASE STUDY MODAL -->
   <div id="projectModal" class="proj-modal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
     <div class="proj-modal-card">
       <div class="pm-top">
@@ -744,61 +597,59 @@
           <p class="pm-kicker" id="pmKicker"></p>
           <h3 id="pmTitle"></h3>
         </div>
-        <button type="button" id="pmClose" class="pm-close" aria-label="Close project details">&times;</button>
+        <button type="button" id="pmClose" class="pm-close" aria-label="Close">&times;</button>
       </div>
       <div class="pm-body" id="pmBody"></div>
     </div>
   </div>
 
-  <!-- Project Templates for Modal -->
-  <template id="tpl-detective" data-kicker="Project 01 · AI & Data Analytics" data-title="AI Business Detective">
+  <template id="tpl-detective" data-kicker="CASE STUDY 01 · AI & DATA ANALYTICS" data-title="AI Business Detective">
     <div class="pm-block">
       <h4>Overview</h4>
-      <p>An AI-powered business performance analysis system built with Flask and Pandas. Supports CSV, TSV/TXT, Excel (.xlsx, .xlsm, .xls), OpenDocument (.ods), JSON, PDF tables, and Power BI (.pbix).</p>
+      <p>AI-powered business performance analysis platform built with Flask and Pandas supporting CSV, Excel, ODS, JSON, PDF tables, and Power BI (.pbix).</p>
     </div>
     <div class="pm-block">
-      <h4>Core Analytics &amp; AI Engine</h4>
+      <h4>Key Engineering Highlights</h4>
       <ul>
-        <li><strong>Data Cleaning &amp; Quality Score:</strong> Strips currency symbols, standardizes text, parses dates, removes duplicates, keeps missing profit blank (never 0).</li>
-        <li><strong>Contribution &amp; Driver Analysis:</strong> Ranks month-over-month movers by Category, Region, Product, and Product &times; Region.</li>
-        <li><strong>Dual Anomaly Detection:</strong> Robust Z-Score (median + MAD) + scikit-learn Isolation Forest on daily sales, profit, and orders.</li>
-        <li><strong>Plain-English Explainer:</strong> Deterministic rule-based engine with optional Anthropic Claude API rewrite, What-If Lab, and 48 automated pytest tests.</li>
+        <li>Automated data cleaning &amp; Data Quality Score (keeps missing profit blank, never silent 0).</li>
+        <li>Month-over-month contribution ranking across Category, Region, Product, and Product &times; Region.</li>
+        <li>Dual anomaly detection: Robust Z-Score (MAD) + Scikit-learn Isolation Forest.</li>
+        <li>Deterministic plain-English explainer + optional Claude AI rewrite + 48 automated pytest tests.</li>
       </ul>
     </div>
   </template>
 
-  <template id="tpl-lostfound" data-kicker="Project 02 · Full-Stack Web App" data-title="Digital Lost &amp; Found System">
+  <template id="tpl-lostfound" data-kicker="CASE STUDY 02 · FULL-STACK WEB APP" data-title="Digital Lost &amp; Found System">
     <div class="pm-block">
       <h4>Overview</h4>
-      <p>Centralized web platform for reporting lost and found items, managing reports in a personal dashboard, and automatically identifying matches with a similarity score.</p>
+      <p>Centralized web platform for reporting lost and found items with automated similarity matching and a 13-language interface.</p>
     </div>
     <div class="pm-block">
-      <h4>Weighted Similarity Engine</h4>
+      <h4>Weighted Matching &amp; Security</h4>
       <ul>
-        <li><strong>Weights:</strong> Item Name (40%), Category (20%), Location (20%), Description (10%), Date (10%).</li>
-        <li><strong>Match Levels:</strong> High (&ge;75%), Medium (50&ndash;74%), Possible (40&ndash;49%), showing top 10 matches per item.</li>
-        <li><strong>Security &amp; i18n:</strong> Session-protected routes, sanitized image uploads (max 5 MB), parameterized SQL, and 13 languages including RTL Arabic.</li>
+        <li>5 weighted factors: Item Name (40%), Category (20%), Location (20%), Description (10%), Date (10%).</li>
+        <li>Match tiers: High (&ge;75%), Medium (50&ndash;74%), Possible (40&ndash;49%).</li>
+        <li>Session-protected routes, sanitized image uploads (max 5 MB), parameterized SQL, and RTL Arabic support.</li>
       </ul>
     </div>
   </template>
 
-  <template id="tpl-canteen" data-kicker="Project 03 · 1st Place Celestra '26" data-title="Nehru Canteen Management System">
+  <template id="tpl-canteen" data-kicker="CASE STUDY 03 · 1ST PLACE CELESTRA '26" data-title="Nehru Canteen Management System">
     <div class="pm-block">
       <h4>Overview</h4>
-      <p>Web-based canteen management system for Nehru College replacing physical counter queues with online ordering, payments, digital tokens, and live order tracking.</p>
+      <p>Campus canteen web app eliminating physical counter queues through online ordering, payments, digital tokens, and live order tracking.</p>
     </div>
     <div class="pm-block">
-      <h4>Key Modules &amp; Outcome</h4>
+      <h4>Outcome</h4>
       <ul>
-        <li>Dynamic food category &amp; menu management for canteen staff</li>
-        <li>Automated digital token generation and live order status updates</li>
-        <li>Sales and order reporting dashboard; awarded <strong>1st Place at Celestra &rsquo;26 Software Expo</strong></li>
+        <li>Built with Python, Flask, MySQL, HTML5, CSS3, and JavaScript.</li>
+        <li>Awarded <strong>1st Place at Celestra &rsquo;26 Software Expo</strong>, Nehru Arts and Science College.</li>
       </ul>
     </div>
   </template>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
