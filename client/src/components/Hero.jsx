@@ -1,5 +1,11 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { WordReveal } from "./MotionText";
+
+const HERO_PILLS = [
+  "Python & Flask",
+  "Power BI & Pandas",
+  "React & MongoDB",
+  "Applied ML"
+];
 
 export default function Hero({ onNavigate }) {
   const mx = useMotionValue(0);
@@ -24,40 +30,54 @@ export default function Hero({ onNavigate }) {
         <div className="hero-copy">
           <motion.div
             className="hero-status"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="pulse" />
             <span>OPEN TO ROLES &bull; B.SC. CS &amp; DATA SCIENCE &rsquo;26</span>
           </motion.div>
 
-          <h1 className="hero-title">
-            <WordReveal text="TAHSEIN" stagger={0.08} />{" "}
-            <span className="grad-text">
-              <WordReveal text="RIFATH" delayBase={0.12} stagger={0.08} />
-            </span>
+          <motion.h1
+            className="hero-title"
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          >
+            TAHSEIN <span className="grad-text">RIFATH M</span>
             <br />
-            <span className="serif-accent">
-              <WordReveal text="Data Analyst & Python Engineer" delayBase={0.25} stagger={0.05} />
-            </span>
-          </h1>
+            <span className="serif-accent">Data Analyst &amp; Python Engineer</span>
+          </motion.h1>
 
           <motion.p
             className="hero-lead"
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
             Designing full-stack Python &amp; MERN applications, relational &amp; NoSQL architectures,
             and anomaly-detecting analytics pipelines that turn messy data into clear decisions.
           </motion.p>
 
           <motion.div
-            className="hero-actions"
-            initial={{ opacity: 0, y: 24 }}
+            className="hero-tech-strip"
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.7, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {HERO_PILLS.map((pill) => (
+              <span key={pill} className="hero-tech-chip">
+                <i />
+                {pill}
+              </span>
+            ))}
+          </motion.div>
+
+          <motion.div
+            className="hero-actions"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
           >
             <button type="button" className="btn-emerald" onClick={() => onNavigate?.("#projects")}>
               Explore Projects &rarr;
@@ -85,15 +105,15 @@ export default function Hero({ onNavigate }) {
           <motion.div
             className="portrait-card"
             style={{ rotateX, rotateY }}
-            initial={{ opacity: 0, scale: 0.84, y: 50 }}
+            initial={{ opacity: 0, scale: 0.88, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           >
             <motion.div
               className="portrait-inner"
-              initial={{ clipPath: "circle(12% at 50% 45%)", filter: "brightness(1.8) saturate(0)" }}
+              initial={{ clipPath: "circle(12% at 50% 45%)", filter: "brightness(1.6) saturate(0)" }}
               animate={{ clipPath: "circle(85% at 50% 50%)", filter: "brightness(1) saturate(1.05)" }}
-              transition={{ duration: 1.25, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 1.15, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
               <img
                 src="./images/myphoto.jpg"
@@ -114,7 +134,7 @@ export default function Hero({ onNavigate }) {
               className="portrait-award"
               initial={{ opacity: 0, scale: 0.6, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ type: "spring", stiffness: 160, damping: 14, delay: 0.85 }}
+              transition={{ type: "spring", stiffness: 160, damping: 14, delay: 0.7 }}
             >
               &#127942; 1st Place &bull; Celestra &rsquo;26
             </motion.div>

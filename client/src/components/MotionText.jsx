@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-export function WordReveal({ text, className = "", delayBase = 0, stagger = 0.03 }) {
+export function WordReveal({ text, className = "", delayBase = 0, stagger = 0.03, immediate = false }) {
   const words = text.split(" ");
   return (
     <span className={className}>
@@ -12,8 +12,12 @@ export function WordReveal({ text, className = "", delayBase = 0, stagger = 0.03
           <motion.span
             style={{ display: "inline-block" }}
             initial={{ y: "110%", opacity: 0 }}
-            whileInView={{ y: "0%", opacity: 1 }}
-            viewport={{ once: true, amount: 0.25 }}
+            {...(immediate
+              ? { animate: { y: "0%", opacity: 1 } }
+              : {
+                  whileInView: { y: "0%", opacity: 1 },
+                  viewport: { once: true, amount: 0.1 }
+                })}
             transition={{
               duration: 0.65,
               delay: delayBase + idx * stagger,
