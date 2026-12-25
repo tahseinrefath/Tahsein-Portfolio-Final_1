@@ -46,7 +46,7 @@ export default function Navbar({ onNavigate }) {
       <nav className="nav-pill" aria-label="Primary Navigation">
         <a href="#home" className="brand" onClick={(e) => handleClick(e, "#home")}>
           <span className="brand-badge">TR</span>
-          <span>TAHSEIN RIFATH M</span>
+          <span>TAHSEIN REFATH M</span>
         </a>
 
         <ul className={`nav-links ${menuOpen ? "show" : ""}`}>

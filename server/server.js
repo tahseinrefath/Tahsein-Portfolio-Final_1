@@ -115,7 +115,7 @@ app.post("/api/chat", (req, res) => {
       "Tahsein won 1st Place at the Celestra '26 Software Expo for the Nehru Canteen System, completed an R Programming internship at Npro Technologies (Bangalore), and co-authored 2 Machine Learning research papers.";
   } else if (/edu|college|degree|cgpa|grad|who|about/.test(q)) {
     reply =
-      "Tahsein Rifath M is a 2026 B.Sc. Computer Science with Data Science graduate from Nehru Arts & Science College (CGPA 7.1/10), based in Thanjavur, India and open to Bengaluru or remote roles.";
+      "Tahsein Refath M is a 2026 B.Sc. Computer Science with Data Science graduate from Nehru Arts and Science College (CGPA 7.1/10), based in Cholapuram, Thanjavur, India and available to join immediately in Bengaluru.";
   } else if (/contact|email|phone|whatsapp|hire|reach|cv|resume/.test(q)) {
     reply =
       "You can reach Tahsein at m.tahseinrifath@gmail.com or +91 9789530496 (WhatsApp), or use the 'Send a message' button in the Contact section!";

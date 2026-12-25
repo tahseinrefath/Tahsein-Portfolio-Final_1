@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const INTRO_TEXT =
-  "I build full-stack Python & Flask applications, React & Node.js platforms, relational & NoSQL databases, and data analytics pipelines that turn messy inputs into clear decisions. A 2026 B.Sc. Computer Science with Data Science graduate (CGPA 7.1/10) and 1st Place winner at the Celestra '26 Software Expo, I combine backend rigor, statistical analysis, and modern BI tooling to ship reliable software.";
+  "Entry-level Python Developer and Data Science graduate (B.Sc. Computer Science with Data Science, CGPA 7.1/10) with hands-on experience building full-stack web applications using Python, Flask, MySQL, HTML, CSS and JavaScript. Skilled in data cleaning and visualization with Pandas, NumPy, Scikit-learn, Power BI, Tableau and Excel. 1st Prize winner at Celestra'26 for the Nehru Canteen Management System, and currently expanding into React.js, Node.js, MongoDB and R. Available to join immediately in Bengaluru.";
 
 const WORDS = INTRO_TEXT.split(" ");
 
@@ -20,9 +20,9 @@ function ScrubWord({ word, index, total, scrollYProgress }) {
 
 const STATS = [
   { label: "DEGREE", value: "7.1 / 10", sub: "B.Sc. CS & Data Science (2026)" },
-  { label: "EXPO AWARD", value: "1st Place", sub: "Celestra '26 Software Expo" },
-  { label: "TEST RIGOR", value: "48 Pytest", sub: "Automated QA & Data Checks" },
-  { label: "INTERNSHIP", value: "Npro Tech", sub: "R Programming & Analytics" }
+  { label: "EXPO AWARD", value: "1st Prize", sub: "Celestra '26 (March 2026)" },
+  { label: "RESEARCH", value: "2 Papers", sub: "Co-authored ML Research" },
+  { label: "INTERNSHIP", value: "NPRO Tech", sub: "R Programming Intern (Remote)" }
 ];
 
 export default function AboutIntro() {

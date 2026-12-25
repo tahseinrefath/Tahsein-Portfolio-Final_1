@@ -71,11 +71,11 @@ export default function Contact() {
                 Copy email
               </button>
               <a
-                href="./TAHSEIN_REFATH_BSC_CS_DS_FRESHER_(CV).docx.pdf"
-                download="TAHSEIN_REFATH_M_CV.pdf"
+                href="./TAHSEIN_REFATH_M_RESUME.pdf"
+                download="TAHSEIN_REFATH_M_RESUME.pdf"
                 className="btn-ghost"
               >
-                Download CV &darr;
+                Download Resume &darr;
               </a>
             </div>
           </motion.div>
@@ -96,11 +96,11 @@ export default function Contact() {
             </a>
             <div className="ci-row">
               <span>BASED IN</span>
-              <strong>Thanjavur, India / Remote</strong>
+              <strong>Cholapuram, Thanjavur (Open to Bengaluru)</strong>
             </div>
             <div className="ci-row">
               <span>FOCUS</span>
-              <strong>Python &bull; React &bull; Node.js &bull; MongoDB &bull; Power BI</strong>
+              <strong>Python &bull; Flask &bull; MySQL &bull; Power BI &bull; Data Analytics</strong>
             </div>
             <div className="ci-elsewhere">
               <span>ELSEWHERE</span>

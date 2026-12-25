@@ -35,7 +35,7 @@ export default function Hero({ onNavigate }) {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="pulse" />
-            <span>OPEN TO ROLES &bull; B.SC. CS &amp; DATA SCIENCE &rsquo;26</span>
+            <span>IMMEDIATE JOINER &bull; B.SC. CS &amp; DATA SCIENCE &rsquo;26</span>
           </motion.div>
 
           <motion.h1
@@ -44,9 +44,9 @@ export default function Hero({ onNavigate }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
-            TAHSEIN <span className="grad-text">RIFATH M</span>
+            TAHSEIN <span className="grad-text">REFATH M</span>
             <br />
-            <span className="serif-accent">Data Analyst &amp; Python Engineer</span>
+            <span className="serif-accent">Python Developer &amp; Data Analyst</span>
           </motion.h1>
 
           <motion.p
@@ -55,8 +55,8 @@ export default function Hero({ onNavigate }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            Designing full-stack Python &amp; MERN applications, relational &amp; NoSQL architectures,
-            and anomaly-detecting analytics pipelines that turn messy data into clear decisions.
+            Entry-level Python Developer and Data Science graduate building full-stack web apps with
+            Python, Flask &amp; MySQL, and data visualizations using Pandas, Power BI, Tableau &amp; Excel.
           </motion.p>
 
           <motion.div
@@ -86,11 +86,11 @@ export default function Hero({ onNavigate }) {
               Let&rsquo;s Connect
             </button>
             <a
-              href="./TAHSEIN_REFATH_BSC_CS_DS_FRESHER_(CV).docx.pdf"
-              download="TAHSEIN_REFATH_M_CV.pdf"
+              href="./TAHSEIN_REFATH_M_RESUME.pdf"
+              download="TAHSEIN_REFATH_M_RESUME.pdf"
               className="btn-ghost"
             >
-              Resume &darr;
+              Download Resume &darr;
             </a>
           </motion.div>
         </div>
@@ -117,14 +117,14 @@ export default function Hero({ onNavigate }) {
             >
               <img
                 src="./images/myphoto.jpg"
-                alt="Tahsein Rifath M"
+                alt="Tahsein Refath M"
                 className="portrait-img"
               />
               <div className="portrait-vignette" />
               <div className="portrait-hud">
                 <div>
-                  <strong>Tahsein Rifath M</strong>
-                  <span>Thanjavur, India &bull; CGPA 7.1/10</span>
+                  <strong>Tahsein Refath M</strong>
+                  <span>Thanjavur, TN &bull; CGPA 7.1/10</span>
                 </div>
                 <span>&bull; LIVE</span>
               </div>

@@ -64,7 +64,7 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <p>&copy; 2026 Tahsein Rifath M. All rights reserved.</p>
+          <p>&copy; 2026 Tahsein Refath M. All rights reserved.</p>
           <a
             href="#home"
             onClick={(e) => {
