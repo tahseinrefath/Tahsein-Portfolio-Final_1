@@ -7,69 +7,122 @@ function ProjectPreview({ slug }) {
     return (
       <>
         <div className="pv-bar"><i /><i /><i /><em>ai-business-detective.py</em></div>
-        <div className="pv-body">
-          <div className="pv-kpis">
-            <div><small>HEALTH SCORE</small><strong>84/100</strong></div>
-            <div><small>ANOMALIES</small><strong style={{ color: "#fbbf24" }}>3 Flagged</strong></div>
-            <div><small>PYTEST</small><strong style={{ color: "#34d399" }}>48 Passed</strong></div>
+        <div className="pv-body pv-detective">
+          <div className="pv-formats">
+            <span>CSV</span><span>XLSX</span><span>PDF</span><span>PBIX</span><span>JSON</span>
           </div>
-          <div className="pv-bars">
-            <i style={{ height: "42%" }} /><i style={{ height: "68%" }} /><i style={{ height: "52%" }} />
-            <i style={{ height: "92%" }} className="hot" /><i style={{ height: "64%" }} />
-            <i style={{ height: "84%" }} /><i style={{ height: "48%" }} /><i style={{ height: "76%" }} />
+          <div className="pv-det-main">
+            <div className="pv-gauge">
+              <svg viewBox="0 0 100 100" className="pv-ring-svg">
+                <circle cx="50" cy="50" r="40" className="ring-bg" />
+                <circle cx="50" cy="50" r="40" className="ring-val" strokeDasharray="211 251" />
+              </svg>
+              <div className="pv-gauge-txt">
+                <strong>84</strong>
+                <small>HEALTH</small>
+              </div>
+            </div>
+            <div className="pv-spark">
+              <svg viewBox="0 0 220 90" className="pv-line-svg">
+                <polyline
+                  fill="none"
+                  stroke="#34d399"
+                  strokeWidth="3"
+                  points="8,68 42,56 76,62 110,22 144,48 178,30 212,18"
+                />
+                <circle cx="110" cy="22" r="6" fill="#fbbf24" />
+                <circle cx="110" cy="22" r="11" fill="rgba(251,191,36,0.25)" />
+              </svg>
+              <div className="pv-anomaly-tag">⚠ Anomaly Spike • MAD Z-Score + Isolation Forest</div>
+            </div>
           </div>
         </div>
       </>
     );
   }
+
   if (slug === "digital-lost-and-found") {
     return (
       <>
         <div className="pv-bar"><i /><i /><i /><em>lost-and-found-matcher</em></div>
-        <div className="pv-body">
-          <div className="pv-kpis">
-            <div><small>MATCH TIER</small><strong style={{ color: "#34d399" }}>88% HIGH</strong></div>
-            <div><small>LANGUAGES</small><strong>13 + RTL</strong></div>
-            <div><small>WEIGHTS</small><strong>5 Factors</strong></div>
+        <div className="pv-body pv-lostfound">
+          <div className="pv-match-row">
+            <div className="pv-item-box">
+              <small>LOST REPORT</small>
+              <strong>Dell Backpack</strong>
+              <span>Block B &bull; 14:20</span>
+            </div>
+            <div className="pv-match-score">
+              <strong>88%</strong>
+              <span>HIGH MATCH</span>
+            </div>
+            <div className="pv-item-box found">
+              <small>FOUND ITEM</small>
+              <strong>Black Laptop Bag</strong>
+              <span>Main Lab &bull; 15:05</span>
+            </div>
           </div>
-          <div className="pv-bars">
-            <i style={{ height: "88%" }} className="hot" /><i style={{ height: "64%" }} />
-            <i style={{ height: "56%" }} /><i style={{ height: "44%" }} /><i style={{ height: "38%" }} />
+          <div className="pv-weights">
+            <div><span>Name 40%</span><i style={{ width: "90%" }} /></div>
+            <div><span>Category 20%</span><i style={{ width: "85%" }} /></div>
+            <div><span>Location 20%</span><i style={{ width: "78%" }} /></div>
           </div>
+          <div className="pv-langs">EN &bull; தமிழ் &bull; العربية (RTL) &bull; हिन्दी &bull; 13 Languages</div>
         </div>
       </>
     );
   }
+
   if (slug === "nehru-canteen-system") {
     return (
       <>
         <div className="pv-bar"><i /><i /><i /><em>nehru-canteen-system</em></div>
-        <div className="pv-body">
-          <div className="pv-kpis">
-            <div><small>TOKEN</small><strong style={{ color: "#34d399" }}>#TKN-042</strong></div>
-            <div><small>AWARD</small><strong style={{ color: "#fbbf24" }}>1st Place</strong></div>
-            <div><small>EXPO</small><strong>Celestra &rsquo;26</strong></div>
+        <div className="pv-body pv-canteen">
+          <div className="pv-ticket">
+            <div className="pv-ticket-top">
+              <div>
+                <small>DIGITAL TOKEN</small>
+                <strong>#TKN-042</strong>
+              </div>
+              <span className="pv-ready-pill">READY FOR PICKUP</span>
+            </div>
+            <div className="pv-order-lines">
+              <div><span>Masala Dosa &times; 2</span><em>&#8377;80</em></div>
+              <div><span>Filter Coffee &times; 1</span><em>&#8377;20</em></div>
+            </div>
+            <div className="pv-steps-track">
+              <span className="done">Ordered</span>
+              <span className="done">Preparing</span>
+              <span className="active">Ready</span>
+            </div>
           </div>
-          <div className="pv-bars">
-            <i style={{ height: "58%" }} /><i style={{ height: "76%" }} />
-            <i style={{ height: "94%" }} className="hot" /><i style={{ height: "82%" }} />
-          </div>
+          <div className="pv-expo-seal">&#127942; 1st Prize &bull; Celestra &rsquo;26 Expo</div>
         </div>
       </>
     );
   }
+
   return (
     <>
       <div className="pv-bar"><i /><i /><i /><em>npro-r-analytics.R</em></div>
-      <div className="pv-body">
-        <div className="pv-kpis">
-          <div><small>INTERNSHIP</small><strong style={{ color: "#34d399" }}>Npro Tech</strong></div>
-          <div><small>PAPERS</small><strong style={{ color: "#fbbf24" }}>2 ML Papers</strong></div>
-          <div><small>STACK</small><strong>dplyr / ggplot2</strong></div>
+      <div className="pv-body pv-research">
+        <div className="pv-scatter-box">
+          <svg viewBox="0 0 240 100" className="pv-scatter-svg">
+            <line x1="16" y1="84" x2="226" y2="18" stroke="#fbbf24" strokeWidth="2" strokeDasharray="4 4" />
+            <circle cx="32" cy="76" r="4" fill="#34d399" />
+            <circle cx="58" cy="64" r="5" fill="#34d399" />
+            <circle cx="86" cy="68" r="4" fill="#10b981" />
+            <circle cx="114" cy="48" r="5.5" fill="#fbbf24" />
+            <circle cx="142" cy="44" r="4" fill="#34d399" />
+            <circle cx="176" cy="34" r="5" fill="#34d399" />
+            <circle cx="206" cy="24" r="4.5" fill="#fbbf24" />
+          </svg>
+          <span className="pv-r-code">ggplot(df, aes(x, y)) + geom_smooth()</span>
         </div>
-        <div className="pv-bars">
-          <i style={{ height: "48%" }} /><i style={{ height: "72%" }} />
-          <i style={{ height: "86%" }} className="hot" /><i style={{ height: "68%" }} />
+        <div className="pv-research-badges">
+          <span>NPRO Tech Intern</span>
+          <span>2 ML Research Papers</span>
+          <span>dplyr &bull; tidyr</span>
         </div>
       </div>
     </>
