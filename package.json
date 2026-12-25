@@ -1,0 +1,14 @@
+{
+  "name": "tahsein-portfolio-mern",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tahsein Rifath M — Full-Stack MERN Portfolio (React, Node.js, Express, MongoDB, Framer Motion, Lenis)",
+  "scripts": {
+    "dev": "concurrently \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
