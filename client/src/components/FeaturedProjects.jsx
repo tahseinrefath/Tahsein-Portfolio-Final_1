@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FALLBACK_PROJECTS } from "../data/fallbackData";
-import { WordReveal } from "./MotionText";
 
 function ProjectPreview({ slug }) {
   if (slug === "ai-business-detective") {
@@ -125,8 +124,7 @@ export default function FeaturedProjects() {
                 <div className="proj-copy">
                   <span className="proj-meta">{proj.meta}</span>
                   <h3>
-                    <WordReveal text={proj.titleMain} stagger={0.05} />{" "}
-                    <em>{proj.titleItalic}</em>
+                    {proj.titleMain} <em>{proj.titleItalic}</em>
                   </h3>
                   <p className="proj-lead">{proj.lead}</p>
                   <p className="proj-desc">{proj.description}</p>
@@ -136,7 +134,7 @@ export default function FeaturedProjects() {
                     </button>
                     {proj.githubUrl && (
                       <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                        GitHub &nearr;
+                        GitHub &#8599;
                       </a>
                     )}
                   </div>

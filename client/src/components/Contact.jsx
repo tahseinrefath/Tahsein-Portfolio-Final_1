@@ -65,7 +65,7 @@ export default function Contact() {
             </p>
             <div className="hero-actions">
               <button type="button" className="btn-emerald" onClick={() => setFormOpen(true)}>
-                Send a message &nearr;
+                Send a message &#8599;
               </button>
               <button type="button" className="btn-ghost" onClick={handleCopy}>
                 Copy email
@@ -92,7 +92,7 @@ export default function Contact() {
                 <span>EMAIL</span>
                 <strong>m.tahseinrifath@gmail.com</strong>
               </div>
-              <em className="ci-ext">&nearr;</em>
+              <em className="ci-ext">&#8599;</em>
             </a>
             <div className="ci-row">
               <span>BASED IN</span>
