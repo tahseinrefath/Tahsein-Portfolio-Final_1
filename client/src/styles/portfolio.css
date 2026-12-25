@@ -30,13 +30,17 @@
   padding: 0;
 }
 
-html { background: var(--bg); }
+html {
+  background: var(--bg);
+  overflow-x: hidden;
+}
 
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.6;
+  width: 100%;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -124,8 +128,9 @@ button { font-family: inherit; cursor: pointer; }
 .nav-shell {
   position: fixed;
   top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   width: min(1160px, calc(100% - 32px));
   z-index: 1000;
 }
