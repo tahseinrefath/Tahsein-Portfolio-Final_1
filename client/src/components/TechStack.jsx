@@ -1,56 +1,71 @@
 import { motion } from "framer-motion";
-import { STACK_ROWS } from "../data/fallbackData";
+
+const PILLARS = [
+  {
+    title: "Python & Full-Stack Web",
+    tag: "BACKEND & UI",
+    items: ["Python", "Flask", "React", "Node.js", "Express.js", "HTML5", "CSS3", "JavaScript", "Jinja2", "REST APIs"]
+  },
+  {
+    title: "Data Science & BI",
+    tag: "ANALYTICS",
+    items: ["Pandas", "NumPy", "Scikit-learn", "Plotly", "Power BI", "Tableau", "MS Excel", "R Programming", "dplyr", "ggplot2"]
+  },
+  {
+    title: "Databases & QA",
+    tag: "PERSISTENCE",
+    items: ["MongoDB", "MySQL", "PostgreSQL", "SQLite", "SQL", "Data Modeling", "Pytest", "ETL Pipelines"]
+  },
+  {
+    title: "AI & Engineering Tooling",
+    tag: "MODERN WORKFLOW",
+    items: ["Agentic AI", "Prompt Engineering", "Isolation Forest", "MAD Z-Score", "GitHub", "VS Code", "Git Workflows", "Java"]
+  }
+];
 
 export default function TechStack() {
   return (
-    <div className="stack-section">
+    <section id="skills" className="section">
       <div className="container">
         <motion.div
-          className="stack-divider"
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          style={{ transformOrigin: "left center" }}
-        />
-
-        <motion.span
-          className="micro-label"
-          initial={{ opacity: 0, y: 20 }}
+          className="sec-head"
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
         >
-          THE STACK
-        </motion.span>
+          <span className="kicker"><i /> TECHNICAL SKILLS</span>
+          <h2 className="sec-title">
+            The <span className="grad-text">Stack</span> &amp; Tooling
+          </h2>
+        </motion.div>
 
-        <div className="marquee-wrap" aria-label="Technical Skills">
-          {STACK_ROWS.map((row, idx) => (
-            <motion.div
-              key={idx}
-              className="marquee-row"
-              data-dir={row.dir}
-              initial={{ opacity: 0, y: 42, filter: "blur(6px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{
-                duration: 0.75,
-                delay: idx * 0.1,
-                ease: [0.16, 1, 0.3, 1]
-              }}
-            >
-              <div className="marquee-track">
-                {[...row.items, ...row.items].map((skill, i) => (
-                  <span key={`${skill}-${i}`} className="stack-item">
-                    <i />
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+        <div className="skills-grid">
+          {PILLARS.map((pillar, idx) => {
+            const fromLeft = idx % 2 === 0;
+            return (
+              <motion.div
+                key={pillar.title}
+                className="glass-card skill-pillar"
+                initial={{ opacity: 0, y: 55, x: fromLeft ? -28 : 28 }}
+                whileInView={{ opacity: 1, y: 0, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.8, delay: idx * 0.09, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="pillar-head">
+                  <h3>{pillar.title}</h3>
+                  <span className="pillar-tag">{pillar.tag}</span>
+                </div>
+                <div className="skill-chips">
+                  {pillar.items.map((item) => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

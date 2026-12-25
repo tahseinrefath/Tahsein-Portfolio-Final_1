@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import Preloader from "./components/Preloader";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import AboutIntro from "./components/AboutIntro";
@@ -11,17 +10,11 @@ import BreakItGame from "./components/BreakItGame";
 import Contact from "./components/Contact";
 
 export default function App() {
-  const [portraitActive, setPortraitActive] = useState(false);
-  const [ready, setReady] = useState(false);
   const lenisRef = useRef(null);
 
   useEffect(() => {
-    document.body.classList.toggle("is-preloading", !ready);
-  }, [ready]);
-
-  useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.25,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true
     });
@@ -43,7 +36,7 @@ export default function App() {
   const scrollTo = (selector) => {
     const target = document.querySelector(selector);
     if (target && lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -70 });
+      lenisRef.current.scrollTo(target, { offset: -84 });
     } else if (target) {
       target.scrollIntoView({ behavior: "smooth" });
     }
@@ -51,15 +44,15 @@ export default function App() {
 
   return (
     <>
-      <Preloader
-        onPortraitStart={() => setPortraitActive(true)}
-        onComplete={() => setReady(true)}
-      />
+      <div className="aurora-bg" aria-hidden="true">
+        <div className="aurora-orb one" />
+        <div className="aurora-orb two" />
+      </div>
 
-      <Navbar visible={ready} onNavigate={scrollTo} />
+      <Navbar onNavigate={scrollTo} />
 
       <main>
-        <Hero portraitActive={portraitActive} ready={ready} onNavigate={scrollTo} />
+        <Hero onNavigate={scrollTo} />
         <AboutIntro />
         <TechStack />
         <Services />

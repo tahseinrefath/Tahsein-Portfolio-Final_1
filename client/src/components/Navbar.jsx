@@ -4,13 +4,14 @@ import { motion, useScroll, useSpring } from "framer-motion";
 const LINKS = [
   { href: "#home", label: "HOME" },
   { href: "#about", label: "ABOUT" },
+  { href: "#skills", label: "SKILLS" },
   { href: "#services", label: "SERVICES" },
   { href: "#projects", label: "PROJECTS" },
-  { href: "#play", label: "PLAY" },
+  { href: "#play", label: "ARCADE" },
   { href: "#contact", label: "CONTACT" }
 ];
 
-export default function Navbar({ visible, onNavigate }) {
+export default function Navbar({ onNavigate }) {
   const [activeId, setActiveId] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -38,14 +39,15 @@ export default function Navbar({ visible, onNavigate }) {
 
   return (
     <motion.header
-      className="site-header"
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : -12 }}
-      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      className="nav-shell"
+      initial={{ opacity: 0, y: -24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
     >
-      <nav className="nav-inner" aria-label="Primary Navigation">
+      <nav className="nav-pill" aria-label="Primary Navigation">
         <a href="#home" className="brand" onClick={(e) => handleClick(e, "#home")}>
-          TAHSEIN RIFATH
+          <span className="brand-badge">TR</span>
+          <span>TAHSEIN</span>
         </a>
 
         <ul className={`nav-links ${menuOpen ? "show" : ""}`}>
@@ -72,7 +74,7 @@ export default function Navbar({ visible, onNavigate }) {
           <span /><span /><span />
         </button>
       </nav>
-      <div className="nav-progress-track" aria-hidden="true">
+      <div className="nav-progress-bar" aria-hidden="true">
         <motion.div className="nav-progress-fill" style={{ scaleX }} />
       </div>
     </motion.header>

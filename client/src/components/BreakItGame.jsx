@@ -157,13 +157,15 @@ export default function BreakItGame() {
         if (b.alive) ctx.fillRect(b.x, b.y, b.w, b.h);
       }
 
-      ctx.fillStyle = "#ef233c";
-      ctx.shadowColor = "#ef233c";
+      ctx.fillStyle = "#10b981";
+      ctx.shadowColor = "#34d399";
       ctx.shadowBlur = 16;
       ctx.beginPath();
       ctx.roundRect(g.paddleX, paddleY, paddleW, paddleH, 5);
       ctx.fill();
 
+      ctx.fillStyle = "#fbbf24";
+      ctx.shadowColor = "#f59e0b";
       ctx.beginPath();
       ctx.arc(g.ball.x, g.ball.y, g.ball.r, 0, Math.PI * 2);
       ctx.fill();
@@ -256,15 +258,15 @@ export default function BreakItGame() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="micro-label red-pill-label"><i /> INTERACTIVE ARCADE SHOWCASE</span>
-          <h2 className="display-lg metallic-text">BREAK IT IF YOU CAN</h2>
+          <span className="kicker"><i /> INTERACTIVE ARCADE</span>
+          <h2 className="sec-title">Break It <span className="grad-text">If You Can</span></h2>
           <p className="play-sub">
             Break the barrier. Autonomous, resilient systems. Move your mouse or use arrow keys to control the paddle.
           </p>
         </motion.div>
 
         <motion.div
-          className="game-island island-card"
+          className="game-island glass-card"
           initial={{ opacity: 0, y: 65, scale: 0.95 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -294,7 +296,7 @@ export default function BreakItGame() {
 
           <div className="game-bottombar">
             <span className="game-mode-label">{hudText}</span>
-            <button type="button" className="game-cta-pill" onClick={takeControl}>
+            <button type="button" className="btn-ghost" onClick={takeControl}>
               {autoPlay ? "CLICK OR MOVE TO PLAY" : "PLAYING"}
             </button>
           </div>

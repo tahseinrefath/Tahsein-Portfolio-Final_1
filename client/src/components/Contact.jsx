@@ -53,27 +53,27 @@ export default function Contact() {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="micro-label red-dot-label"><i /> AVAILABLE FOR ROLES &amp; COLLABORATION</span>
+            <span className="kicker"><i /> AVAILABLE FOR ROLES &amp; COLLABORATION</span>
             <h2 className="contact-mega">
               LET&rsquo;S BUILD<br />
-              <span className="contact-accent-gradient">INTELLIGENT</span><br />
+              <span className="grad-text">INTELLIGENT</span><br />
               SYSTEMS.
             </h2>
-            <p className="contact-bio">
+            <p className="hero-lead">
               Immediate joiner for Python Developer, Full-Stack MERN, and Data Analyst roles.
               Send a message, copy my email, or download my CV.
             </p>
-            <div className="contact-btns">
-              <button type="button" className="btn-red" onClick={() => setFormOpen(true)}>
+            <div className="hero-actions">
+              <button type="button" className="btn-emerald" onClick={() => setFormOpen(true)}>
                 Send a message &nearr;
               </button>
-              <button type="button" className="btn-dark-pill" onClick={handleCopy}>
+              <button type="button" className="btn-ghost" onClick={handleCopy}>
                 Copy email
               </button>
               <a
                 href="./TAHSEIN_REFATH_BSC_CS_DS_FRESHER_(CV).docx.pdf"
                 download="TAHSEIN_REFATH_M_CV.pdf"
-                className="btn-dark-pill"
+                className="btn-ghost"
               >
                 Download CV &darr;
               </a>
@@ -81,7 +81,7 @@ export default function Contact() {
           </motion.div>
 
           <motion.div
-            className="island-card contact-island"
+            className="glass-card contact-island"
             initial={{ opacity: 0, y: 70, scale: 0.96 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -125,7 +125,7 @@ export default function Contact() {
             onClick={(e) => e.target === e.currentTarget && setFormOpen(false)}
           >
             <motion.div
-              className="proj-modal-card island-card"
+              className="proj-modal-card glass-card"
               initial={{ opacity: 0, y: 36, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 24, scale: 0.96 }}
@@ -160,7 +160,7 @@ export default function Contact() {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                 />
-                <button type="submit" className="btn-red" disabled={sending}>
+                <button type="submit" className="btn-emerald" disabled={sending}>
                   {sending ? "Sending..." : "Send Message →"}
                 </button>
               </form>
