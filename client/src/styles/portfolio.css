@@ -1147,3 +1147,53 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 800;
   font-size: 1rem;
 }
+
+/* ---------- COMPREHENSIVE RESPONSIVE ALIGNMENT (TABLET & MOBILE) ---------- */
+@media (max-width: 960px) {
+  .hero { padding: 108px 0 64px; }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 38px; }
+  .hero-copy { display: flex; flex-direction: column; align-items: center; }
+  .hero-lead { margin-left: auto; margin-right: auto; }
+  .hero-tech-strip, .hero-actions { justify-content: center; }
+  .portrait-stage { order: -1; width: 100%; }
+  .portrait-card { width: min(320px, 88vw); margin: 0 auto; }
+  .portrait-ring { inset: -8px; }
+  .portrait-award { right: 6px; top: -10px; }
+
+  .sec-head { text-align: center; }
+  .contact-grid { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+  .contact-left { display: flex; flex-direction: column; align-items: center; }
+  .contact-island { text-align: left; width: 100%; max-width: 520px; margin: 0 auto; }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 18px; }
+  .section { padding: 68px 0; }
+  .nav-shell { top: 10px; width: calc(100% - 20px); }
+  .nav-pill { padding: 10px 16px; }
+  .brand { font-size: 0.84rem; }
+
+  .bento-bio { padding: 22px; }
+  .bento-stat { padding: 20px; text-align: center; align-items: center; }
+  .skill-pillar, .cap-card { padding: 22px; }
+
+  .proj-card { padding: 18px; gap: 22px; text-align: center; }
+  .proj-visual { text-align: left; }
+  .proj-btns { justify-content: center; }
+  .pv-det-main { flex-direction: column; align-items: center; text-align: center; }
+  .pv-match-row { grid-template-columns: 1fr; }
+
+  .game-island { padding: 14px; }
+  .game-topbar, .game-bottombar { flex-wrap: wrap; gap: 8px; justify-content: center; text-align: center; }
+  .custom-raster-bar { flex-wrap: wrap; }
+  .btn-rasterize { flex: 1; }
+
+  .contact-island { padding: 20px; }
+  .ci-row-link { flex-direction: row; align-items: center; gap: 12px; }
+  .ci-socials { justify-content: flex-start; }
+
+  .site-footer { padding: 24px 0 88px; text-align: center; }
+  .footer-inner { justify-content: center; }
+  .chatbot-dock { right: 14px; bottom: 14px; }
+  .chatbot-fab { padding: 11px 16px; font-size: 0.72rem; }
+}
