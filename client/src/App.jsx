@@ -8,6 +8,7 @@ import Services from "./components/Services";
 import FeaturedProjects from "./components/FeaturedProjects";
 import BreakItGame from "./components/BreakItGame";
 import Contact from "./components/Contact";
+import Chatbot from "./components/Chatbot";
 
 export default function App() {
   const lenisRef = useRef(null);
@@ -75,6 +76,8 @@ export default function App() {
           </a>
         </div>
       </footer>
+
+      <Chatbot />
     </>
   );
 }

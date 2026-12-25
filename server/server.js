@@ -100,6 +100,29 @@ app.post("/api/arcade/score", async (req, res) => {
   }
 });
 
+app.post("/api/chat", (req, res) => {
+  const q = String(req.body?.message || "").toLowerCase();
+  let reply =
+    "I'm Tahsein's AI assistant! Ask me about his skills (Python, Flask, React, Power BI, SQL), projects (AI Business Detective, Digital Lost & Found, Nehru Canteen), education, or contact info.";
+  if (/skill|stack|tech|python|react|power\s?bi|sql|mongo|flask/.test(q)) {
+    reply =
+      "Tahsein's core stack includes Python (95%), Flask (92%), Pandas (94%), Power BI (90%), MySQL (91%), MS Excel (92%), Scikit-learn, R Programming, React, Node.js, MongoDB, PostgreSQL, Pytest, and Agentic AI.";
+  } else if (/project|detective|lost|canteen|work|built/.test(q)) {
+    reply =
+      "Key projects: 1) AI Business Detective (multi-format sales diagnostics + MAD/Isolation Forest + 48 pytest tests), 2) Digital Lost & Found (5-factor similarity matcher in 13 languages), and 3) Nehru Canteen System (1st Place at Celestra '26).";
+  } else if (/award|celestra|win|prize|hackathon|research|paper|intern|npro/.test(q)) {
+    reply =
+      "Tahsein won 1st Place at the Celestra '26 Software Expo for the Nehru Canteen System, completed an R Programming internship at Npro Technologies (Bangalore), and co-authored 2 Machine Learning research papers.";
+  } else if (/edu|college|degree|cgpa|grad|who|about/.test(q)) {
+    reply =
+      "Tahsein Rifath M is a 2026 B.Sc. Computer Science with Data Science graduate from Nehru Arts & Science College (CGPA 7.1/10), based in Thanjavur, India and open to Bengaluru or remote roles.";
+  } else if (/contact|email|phone|whatsapp|hire|reach|cv|resume/.test(q)) {
+    reply =
+      "You can reach Tahsein at m.tahseinrifath@gmail.com or +91 9789530496 (WhatsApp), or use the 'Send a message' button in the Contact section!";
+  }
+  return res.json({ reply });
+});
+
 // Serve built React app in production
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientDist = path.resolve(__dirname, "../client/dist");
