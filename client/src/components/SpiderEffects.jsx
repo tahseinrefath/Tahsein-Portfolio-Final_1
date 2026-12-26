@@ -175,35 +175,44 @@ export default function SpiderEffects() {
       spiderCanvas.height = vh * dpr;
       sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const webSize = vw < 640 ? 130 : 210;
-      // Top-left corner cobweb
+      const webSize = vw < 640 ? 140 : 220;
+      // Top-left and top-right corner cobwebs only
       drawCornerWeb(wCtx, 0, 0, 0.05, Math.PI / 2 - 0.05, webSize);
-      // Top-right corner cobweb
-      drawCornerWeb(wCtx, vw, 0, Math.PI / 2 + 0.05, Math.PI - 0.05, webSize * 0.92);
-      // Bottom-left corner cobweb
-      drawCornerWeb(wCtx, 0, vh, -Math.PI / 2 + 0.05, -0.05, webSize * 0.85);
+      drawCornerWeb(wCtx, vw, 0, Math.PI / 2 + 0.05, Math.PI - 0.05, webSize * 0.95);
     }
 
     renderWebs();
     window.addEventListener("resize", renderWebs);
 
-    // 3 edge-crawling spiders + 1 silk-descending corner spider
-    const spiders = [
-      { x: 26, y: 120, angle: Math.PI / 2, speed: 34, scale: 0.9, gait: 0, pause: 0, targetAngle: Math.PI / 2, side: "left" },
-      { x: vw - 26, y: vh * 0.42, angle: -Math.PI / 2, speed: 28, scale: 0.8, gait: 1.5, pause: 0, targetAngle: -Math.PI / 2, side: "right" },
-      { x: 64, y: vh - 28, angle: -0.35, speed: 30, scale: 0.72, gait: 3.1, pause: 0, targetAngle: -0.35, side: "roam" }
+    // Only 2 spiders: one moving naturally around the top-left web, one on the top-right web
+    const topSpiders = [
+      {
+        corner: "left",
+        r: 72,
+        theta: 0.65,
+        targetR: 110,
+        targetTheta: 0.95,
+        x: 56,
+        y: 44,
+        angle: 0.8,
+        scale: 0.86,
+        gait: 0,
+        pause: 0
+      },
+      {
+        corner: "right",
+        r: 84,
+        theta: 2.35,
+        targetR: 120,
+        targetTheta: 2.05,
+        x: vw - 60,
+        y: 58,
+        angle: 2.2,
+        scale: 0.8,
+        gait: 1.7,
+        pause: 0.4
+      }
     ];
-
-    const silkSpider = {
-      x: vw < 640 ? 48 : 88,
-      y: 28,
-      minY: 24,
-      maxY: vw < 640 ? 140 : 210,
-      dir: 1,
-      angle: Math.PI / 2,
-      scale: 0.78,
-      gait: 0
-    };
 
     let last = performance.now();
     let rafId = 0;
@@ -211,61 +220,42 @@ export default function SpiderEffects() {
     function tick(now) {
       const dt = Math.min(0.05, (now - last) * 0.001);
       last = now;
+      const webSize = vw < 640 ? 140 : 220;
 
       sCtx.clearRect(0, 0, vw, vh);
 
-      // Update & draw silk-descending spider in top-left cobweb
-      silkSpider.x = vw < 640 ? 48 : 88;
-      silkSpider.y += silkSpider.dir * 18 * dt;
-      silkSpider.gait += 3.6 * dt;
-      if (silkSpider.y >= silkSpider.maxY) {
-        silkSpider.dir = -1;
-        silkSpider.angle = -Math.PI / 2;
-      } else if (silkSpider.y <= silkSpider.minY) {
-        silkSpider.dir = 1;
-        silkSpider.angle = Math.PI / 2;
-      }
-
-      // Silk thread from top edge to spider
-      sCtx.strokeStyle = "rgba(215, 235, 228, 0.22)";
-      sCtx.lineWidth = 0.8;
-      sCtx.beginPath();
-      sCtx.moveTo(silkSpider.x, 0);
-      sCtx.lineTo(silkSpider.x, silkSpider.y);
-      sCtx.stroke();
-      drawRealisticSpider(sCtx, silkSpider);
-
-      // Update & draw natural crawling spiders
-      for (const sp of spiders) {
+      for (const sp of topSpiders) {
         if (sp.pause > 0) {
           sp.pause -= dt;
           drawRealisticSpider(sCtx, sp);
           continue;
         }
 
-        // Occasional brief natural pause
-        if (Math.random() < 0.004) {
-          sp.pause = 0.5 + Math.random() * 1.1;
+        const anchorX = sp.corner === "left" ? 0 : vw;
+        const maxR = (sp.corner === "left" ? webSize : webSize * 0.95) * 0.88;
+        const minTheta = sp.corner === "left" ? 0.14 : Math.PI / 2 + 0.14;
+        const maxTheta = sp.corner === "left" ? Math.PI / 2 - 0.14 : Math.PI - 0.14;
+
+        const tx = anchorX + Math.cos(sp.targetTheta) * sp.targetR;
+        const ty = Math.sin(sp.targetTheta) * sp.targetR;
+        const dx = tx - sp.x;
+        const dy = ty - sp.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < 10) {
+          // Pick a new natural point anywhere on the web + brief pause
+          sp.targetR = 26 + Math.random() * (maxR - 26);
+          sp.targetTheta = minTheta + Math.random() * (maxTheta - minTheta);
+          if (Math.random() < 0.45) sp.pause = 0.4 + Math.random() * 1.1;
+        } else {
+          const desiredAngle = Math.atan2(dy, dx);
+          const diff = Math.atan2(Math.sin(desiredAngle - sp.angle), Math.cos(desiredAngle - sp.angle));
+          sp.angle += diff * Math.min(1, dt * 6);
+          const speed = 34;
+          sp.x += Math.cos(sp.angle) * speed * dt;
+          sp.y += Math.sin(sp.angle) * speed * dt;
+          sp.gait += speed * 0.34 * dt;
         }
-
-        // Gentle organic steering
-        sp.targetAngle += (Math.random() - 0.5) * 0.14;
-        // Keep left/right spiders mostly near the sides, roaming spider free
-        if (sp.side === "left" && sp.x > Math.min(180, vw * 0.24)) sp.targetAngle = Math.PI;
-        if (sp.side === "right" && sp.x < Math.max(vw - 180, vw * 0.76)) sp.targetAngle = 0;
-
-        // Bounce softly off viewport edges
-        if (sp.x < 18) sp.targetAngle = (Math.random() - 0.5) * 1.1;
-        if (sp.x > vw - 18) sp.targetAngle = Math.PI + (Math.random() - 0.5) * 1.1;
-        if (sp.y < 18) sp.targetAngle = Math.PI / 2 + (Math.random() - 0.5) * 1.1;
-        if (sp.y > vh - 18) sp.targetAngle = -Math.PI / 2 + (Math.random() - 0.5) * 1.1;
-
-        const diff = Math.atan2(Math.sin(sp.targetAngle - sp.angle), Math.cos(sp.targetAngle - sp.angle));
-        sp.angle += diff * Math.min(1, dt * 4.5);
-
-        sp.x += Math.cos(sp.angle) * sp.speed * dt;
-        sp.y += Math.sin(sp.angle) * sp.speed * dt;
-        sp.gait += sp.speed * 0.34 * dt;
 
         drawRealisticSpider(sCtx, sp);
       }
