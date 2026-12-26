@@ -249,6 +249,24 @@ body.is-preloading {
   z-index: 6100;
   pointer-events: none;
 }
+
+/* ---------- REALISTIC SPIDER WEBS & CRAWLING SPIDERS ---------- */
+.spider-effects-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 6200;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.spider-web-canvas,
+.spider-crawl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 .aurora-bg {
   position: fixed;
   inset: 0;
