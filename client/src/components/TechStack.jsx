@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 
 const SKILLS = [
   { name: "Python", cat: "Backend", level: 95, tag: "Core Language" },
@@ -24,6 +24,8 @@ const CATEGORIES = ["All", "Backend", "Data & BI", "Databases & AI"];
 
 export default function TechStack() {
   const [activeCat, setActiveCat] = useState("All");
+  const gridRef = useRef(null);
+  const gridInView = useInView(gridRef, { once: true, amount: 0.05 });
 
   const filtered = activeCat === "All" ? SKILLS : SKILLS.filter((s) => s.cat === activeCat);
 
@@ -40,7 +42,7 @@ export default function TechStack() {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="kicker"><i /> TECHNICAL ARSENAL</span>
@@ -53,7 +55,7 @@ export default function TechStack() {
             className="skill-filter-bar"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             {CATEGORIES.map((cat) => (
@@ -76,7 +78,7 @@ export default function TechStack() {
           </motion.div>
         </div>
 
-        <motion.div layout className="skill-cards-grid">
+        <div ref={gridRef} className="skill-cards-grid">
           <AnimatePresence mode="popLayout">
             {filtered.map((skill, idx) => (
               <motion.div
@@ -84,13 +86,12 @@ export default function TechStack() {
                 layout
                 className="skill-spotlight-card glass-card"
                 onMouseMove={handleMouseMove}
-                initial={{ opacity: 0, y: 42, scale: 0.92 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                viewport={{ once: true, amount: 0.15 }}
+                initial={{ opacity: 0, y: 32, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.92 }}
                 transition={{
-                  duration: 0.55,
-                  delay: (idx % 4) * 0.06,
+                  duration: 0.45,
+                  delay: (idx % 4) * 0.04,
                   ease: [0.16, 1, 0.3, 1]
                 }}
                 whileHover={{ y: -6, scale: 1.02 }}
@@ -105,16 +106,15 @@ export default function TechStack() {
                 <div className="skill-meter-track">
                   <motion.div
                     className="skill-meter-fill"
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: skill.level / 100 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.9, delay: 0.15 + (idx % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ width: "0%" }}
+                    animate={{ width: gridInView ? `${skill.level}%` : "0%" }}
+                    transition={{ duration: 0.95, delay: 0.1 + (idx % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
                   />
                 </div>
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
 
       {/* Bold Kinetic Display Ribbon */}
