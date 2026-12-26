@@ -216,6 +216,15 @@ body.is-preloading {
   background: rgba(16, 185, 129, 0.24);
   color: #ffffff;
 }
+
+.burn-transition-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6100;
+  pointer-events: none;
+}
 .aurora-bg {
   position: fixed;
   inset: 0;
