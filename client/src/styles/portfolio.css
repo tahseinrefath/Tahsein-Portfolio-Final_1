@@ -55,7 +55,147 @@ button { font-family: inherit; cursor: pointer; }
   padding: 0 28px;
 }
 
-/* Ambient Aurora Mesh Background */
+body.is-preloading {
+  overflow: hidden;
+}
+
+/* ---------- FIRE-INSPIRED WELCOME INTRO SCREEN ---------- */
+.fire-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  background: radial-gradient(circle at 50% 62%, #1c0b05 0%, #090403 48%, #05070b 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.fire-glow-bg {
+  position: absolute;
+  bottom: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 120vw);
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.34) 0%, rgba(239, 68, 68, 0.16) 45%, transparent 72%);
+  filter: blur(55px);
+  pointer-events: none;
+  animation: firePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes firePulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+  50% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+}
+
+.fire-embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ember-spark {
+  position: absolute;
+  bottom: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde047 0%, #f97316 55%, #ef4444 100%);
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.9);
+}
+
+.fire-intro-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fire-emblem {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.22), rgba(239, 68, 68, 0.18));
+  border: 1px solid rgba(251, 146, 60, 0.5);
+  box-shadow: 0 0 32px rgba(249, 115, 22, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 1.65rem;
+  margin-bottom: 22px;
+}
+
+.fire-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.2vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.fire-text-flow {
+  background: linear-gradient(90deg, #fde047 0%, #fb923c 25%, #ef4444 50%, #fb923c 75%, #fde047 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(249, 115, 22, 0.45));
+  animation: fireShimmer 2.6s linear infinite;
+}
+
+@keyframes fireShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.fire-tagline {
+  font-family: var(--font-mono);
+  font-size: clamp(0.74rem, 1.4vw, 0.9rem);
+  letter-spacing: 0.1em;
+  color: #fed7aa;
+  margin-bottom: 26px;
+}
+
+.fire-bar-track {
+  width: min(280px, 72vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.fire-bar-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #ef4444, #f97316, #fde047);
+}
+
+.fire-skip-btn {
+  position: absolute;
+  bottom: 28px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fed7aa;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  z-index: 2;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.fire-skip-btn:hover {
+  background: rgba(249, 115, 22, 0.22);
+  color: #ffffff;
+}
 .aurora-bg {
   position: fixed;
   inset: 0;

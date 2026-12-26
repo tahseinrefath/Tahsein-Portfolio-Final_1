@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
+import WelcomeIntro from "./components/WelcomeIntro";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import AboutIntro from "./components/AboutIntro";
@@ -13,6 +14,11 @@ import Chatbot from "./components/Chatbot";
 
 export default function App() {
   const lenisRef = useRef(null);
+  const [introDone, setIntroDone] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle("is-preloading", !introDone);
+  }, [introDone]);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -46,6 +52,8 @@ export default function App() {
 
   return (
     <>
+      <WelcomeIntro onFinish={() => setIntroDone(true)} />
+
       <div className="aurora-bg" aria-hidden="true">
         <div className="aurora-orb one" />
         <div className="aurora-orb two" />
