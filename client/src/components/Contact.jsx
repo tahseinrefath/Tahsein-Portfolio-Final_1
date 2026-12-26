@@ -67,6 +67,14 @@ export default function Contact() {
               <button type="button" className="btn-emerald" onClick={() => setFormOpen(true)}>
                 Send a message &#8599;
               </button>
+              <a
+                href="https://wa.me/919789530496"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-whatsapp"
+              >
+                WhatsApp &#8599;
+              </a>
               <button type="button" className="btn-ghost" onClick={handleCopy}>
                 Copy email
               </button>
@@ -91,6 +99,18 @@ export default function Contact() {
               <div>
                 <span>EMAIL</span>
                 <strong>m.tahseinrifath@gmail.com</strong>
+              </div>
+              <em className="ci-ext">&#8599;</em>
+            </a>
+            <a
+              href="https://wa.me/919789530496"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ci-row ci-row-link"
+            >
+              <div>
+                <span>WHATSAPP</span>
+                <strong>+91 97895 30496</strong>
               </div>
               <em className="ci-ext">&#8599;</em>
             </a>
