@@ -6,6 +6,7 @@ import AboutIntro from "./components/AboutIntro";
 import TechStack from "./components/TechStack";
 import Services from "./components/Services";
 import FeaturedProjects from "./components/FeaturedProjects";
+import Certifications from "./components/Certifications";
 import BreakItGame from "./components/BreakItGame";
 import Contact from "./components/Contact";
 import Chatbot from "./components/Chatbot";
@@ -58,6 +59,7 @@ export default function App() {
         <TechStack />
         <Services />
         <FeaturedProjects />
+        <Certifications />
         <BreakItGame />
         <Contact />
       </main>
