@@ -18,7 +18,6 @@ const VERT_SRC = `
   }
 `;
 
-// Shared 2D/3D Simplex + FBM noise for volumetric 3D emerald flames
 const NOISE_GLSL = `
   vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
   vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
@@ -60,10 +59,10 @@ const NOISE_GLSL = `
   }
 
   vec3 emeraldFireColor(float temp) {
-    vec3 deepTeal = vec3(0.01, 0.32, 0.20);
-    vec3 emerald  = vec3(0.06, 0.72, 0.50);
-    vec3 bright   = vec3(0.25, 0.92, 0.66);
-    vec3 hotCore  = vec3(0.88, 1.00, 0.94);
+    vec3 deepTeal = vec3(0.01, 0.34, 0.22);
+    vec3 emerald  = vec3(0.06, 0.74, 0.52);
+    vec3 bright   = vec3(0.28, 0.94, 0.68);
+    vec3 hotCore  = vec3(0.90, 1.00, 0.95);
     vec3 col = mix(deepTeal, emerald, smoothstep(0.05, 0.42, temp));
     col = mix(col, bright, smoothstep(0.38, 0.72, temp));
     col = mix(col, hotCore, smoothstep(0.70, 0.98, temp));
@@ -71,40 +70,44 @@ const NOISE_GLSL = `
   }
 `;
 
-// Per-letter volumetric 3D flame shader
-const LETTER_FRAG_SRC = `
+// Single-pass shader rendering 32 independent 3D fBM flames above every letter
+const MULTI_LETTER_FRAG_SRC = `
   precision highp float;
   varying vec2 v_uv;
   uniform float u_time;
-  uniform float u_seed;
+  uniform int u_count;
+  uniform vec4 u_chars[32]; // (centerX, baseY, halfWidth, flameHeight) in normalized [0..1] stage UV
   ${NOISE_GLSL}
 
   void main() {
-    vec2 uv = v_uv;
-    // Center x in [-1, 1], y from 0 (bottom of flame) to 1 (tip)
-    float x = (uv.x - 0.5) * 2.0;
-    float y = uv.y;
+    float totalDensity = 0.0;
+    for (int i = 0; i < 32; i++) {
+      if (i >= u_count) break;
+      vec4 ch = u_chars[i];
+      float dx = (v_uv.x - ch.x) / max(ch.z, 0.004);
+      float dy = (v_uv.y - ch.y) / max(ch.w, 0.01);
+      if (dy < -0.05 || dy > 1.05 || abs(dx) > 1.8) continue;
 
-    // Taper flame cone as y rises + add 3D turbulence
-    float sway = snoise(vec2(y * 2.8 - u_time * 3.4, u_seed * 7.3)) * 0.28 * y;
-    float dist = abs(x - sway) / mix(0.85, 0.14, pow(y, 0.75));
-    float cone = 1.0 - smoothstep(0.15, 1.05, dist);
+      float seed = float(i + 1) * 3.17;
+      float y = clamp(dy, 0.0, 1.0);
+      float sway = snoise(vec2(y * 3.1 - u_time * 3.6, seed)) * 0.34 * y;
+      float dist = abs(dx - sway) / mix(0.92, 0.14, pow(y, 0.75));
+      float cone = 1.0 - smoothstep(0.12, 1.05, dist);
 
-    float n = fbm(vec2(x * 2.6 + u_seed * 11.1, y * 3.8 - u_time * 4.2));
-    float n2 = fbm(vec2(x * 5.2 - u_seed * 5.7, y * 6.5 - u_time * 6.1));
+      float n1 = fbm(vec2(dx * 2.5 + seed, y * 3.6 - u_time * 4.4));
+      float n2 = fbm(vec2(dx * 5.0 - seed * 0.7, y * 6.2 - u_time * 6.2));
+      float d = cone * (0.68 + 0.56 * n1 + 0.25 * n2);
+      d *= smoothstep(-0.02, 0.14, y) * (1.0 - smoothstep(0.55, 1.0, y));
+      totalDensity = max(totalDensity, d);
+    }
 
-    float density = cone * (0.68 + 0.55 * n + 0.25 * n2);
-    density *= smoothstep(0.0, 0.14, y) * (1.0 - smoothstep(0.55, 1.0, y));
-
-    float temp = clamp(density * 1.35, 0.0, 1.0);
+    float temp = clamp(totalDensity * 1.38, 0.0, 1.0);
     vec3 col = emeraldFireColor(temp);
-    float alpha = smoothstep(0.12, 0.58, density);
-
-    gl_FragColor = vec4(col * (1.0 + temp * 0.6), alpha);
+    float alpha = smoothstep(0.11, 0.56, totalDensity);
+    gl_FragColor = vec4(col * (1.0 + temp * 0.65), alpha);
   }
 `;
 
-// Fullscreen 3D fBM burning-page dissolve shader
 const BURN_FRAG_SRC = `
   precision highp float;
   varying vec2 v_uv;
@@ -118,15 +121,12 @@ const BURN_FRAG_SRC = `
     float n1 = fbm(aspectUv * 3.4 + vec2(0.0, -u_time * 0.8));
     float n2 = fbm(aspectUv * 9.5 + vec2(u_time * 0.4, -u_time * 1.6));
 
-    // Burn sweeps from bottom (y=0) to top (y=1) with organic 3D jaggedness
     float burnFront = u_progress * 1.32 - 0.12;
     float edgeDist = (v_uv.y + n1 * 0.14 + n2 * 0.05) - burnFront;
 
-    // Flame band right along edgeDist in [-0.06, +0.16]
     float flameBand = smoothstep(-0.05, 0.02, edgeDist) * (1.0 - smoothstep(0.02, 0.20, edgeDist));
     float flameDetail = clamp(flameBand * (0.85 + 0.65 * n2 + 0.4 * n1), 0.0, 1.0);
 
-    // Subtle dark char ahead of the flame
     float charMask = smoothstep(-0.02, 0.03, edgeDist) * (1.0 - smoothstep(0.03, 0.08, edgeDist));
     vec3 col = mix(vec3(0.02, 0.06, 0.04) * charMask, emeraldFireColor(flameDetail), smoothstep(0.08, 0.35, flameDetail));
     float alpha = max(charMask * 0.75, smoothstep(0.05, 0.45, flameDetail));
@@ -149,21 +149,17 @@ function createShaderProgram(gl, vertSrc, fragSrc) {
   return prog;
 }
 
-function LetterFlame({ seed }) {
+function StageLetterFlames({ stageRef }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const stage = stageRef.current;
+    if (!canvas || !stage) return;
     const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false });
     if (!gl) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = 72 * dpr;
-    canvas.height = 96 * dpr;
-    gl.viewport(0, 0, canvas.width, canvas.height);
-
-    const prog = createShaderProgram(gl, VERT_SRC, LETTER_FRAG_SRC);
+    const prog = createShaderProgram(gl, VERT_SRC, MULTI_LETTER_FRAG_SRC);
     gl.useProgram(prog);
 
     const buf = gl.createBuffer();
@@ -174,9 +170,39 @@ function LetterFlame({ seed }) {
     gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
     const timeLoc = gl.getUniformLocation(prog, "u_time");
-    const seedLoc = gl.getUniformLocation(prog, "u_seed");
+    const countLoc = gl.getUniformLocation(prog, "u_count");
+    const charsLoc = gl.getUniformLocation(prog, "u_chars[0]");
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    const charVecs = new Float32Array(32 * 4);
+    let charCount = 0;
+
+    function measureChars() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+
+      const spans = stage.querySelectorAll(".flame-char");
+      charCount = Math.min(32, spans.length);
+      for (let i = 0; i < charCount; i++) {
+        const cr = spans[i].getBoundingClientRect();
+        const cx = (cr.left + cr.width / 2 - rect.left) / rect.width;
+        const baseY = 1.0 - (cr.top + cr.height * 0.28 - rect.top) / rect.height;
+        const hw = Math.max(0.012, (cr.width * 0.72) / rect.width);
+        const fh = Math.max(0.28, (cr.height * 1.45) / rect.height);
+        charVecs[i * 4 + 0] = cx;
+        charVecs[i * 4 + 1] = baseY;
+        charVecs[i * 4 + 2] = hw;
+        charVecs[i * 4 + 3] = fh;
+      }
+    }
+
+    measureChars();
+    window.addEventListener("resize", measureChars);
 
     let rafId = 0;
     const start = performance.now();
@@ -184,29 +210,32 @@ function LetterFlame({ seed }) {
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(timeLoc, (now - start) * 0.001);
-      gl.uniform1f(seedLoc, seed);
+      gl.uniform1i(countLoc, charCount);
+      gl.uniform4fv(charsLoc, charVecs);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       rafId = requestAnimationFrame(render);
     }
     rafId = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(rafId);
-  }, [seed]);
 
-  return <canvas ref={canvasRef} className="letter-flame-canvas" aria-hidden="true" />;
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", measureChars);
+    };
+  }, [stageRef]);
+
+  return <canvas ref={canvasRef} className="all-letters-flame-canvas" aria-hidden="true" />;
 }
 
-function FlamingWord({ text, className = "", seedOffset = 0 }) {
+function FlamingWord({ text, className = "" }) {
   return (
     <span className={className}>
-      {Array.from(text).map((ch, idx) => {
-        if (ch === " ") return <span key={idx} className="flame-space">&nbsp;</span>;
-        return (
-          <span key={idx} className="flame-char-wrap">
-            <LetterFlame seed={(seedOffset + idx + 1) * 1.37} />
-            <span className="flame-char">{ch}</span>
-          </span>
-        );
-      })}
+      {Array.from(text).map((ch, idx) =>
+        ch === " " ? (
+          <span key={idx} className="flame-space">&nbsp;</span>
+        ) : (
+          <span key={idx} className="flame-char">{ch}</span>
+        )
+      )}
     </span>
   );
 }
@@ -228,7 +257,6 @@ function BurnTransitionWebGL({ active, overlayRef, onDone }) {
     let rafId = 0;
 
     if (!gl) {
-      // Fallback if WebGL unavailable
       function fallbackTick(now) {
         const p = Math.min(1, (now - start) / duration);
         if (overlayRef.current) overlayRef.current.style.clipPath = `inset(0 0 ${p * 100}% 0)`;
@@ -293,6 +321,7 @@ export default function WelcomeIntro({ onFinish }) {
   const [burning, setBurning] = useState(false);
   const [gone, setGone] = useState(false);
   const overlayRef = useRef(null);
+  const stageRef = useRef(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setBurning(true), 2500);
@@ -339,15 +368,18 @@ export default function WelcomeIntro({ onFinish }) {
             <span>&#10022;</span>
           </motion.div>
 
-          <motion.h1
-            className="fire-title"
-            initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <FlamingWord text="Welcome to" seedOffset={0} />{" "}
-            <FlamingWord text="Tahseen's Portfolio" className="fire-text-flow" seedOffset={12} />
-          </motion.h1>
+          <div ref={stageRef} className="fire-title-stage">
+            <StageLetterFlames stageRef={stageRef} />
+            <motion.h1
+              className="fire-title"
+              initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <FlamingWord text="Welcome to" />{" "}
+              <FlamingWord text="Tahseen's Portfolio" className="fire-text-flow" />
+            </motion.h1>
+          </div>
 
           <motion.p
             className="fire-tagline"
